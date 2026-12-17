@@ -1,52 +1,56 @@
-# Assessment QA Editor
+# Assessment QA for translated quizzes
 
-Independent Smartcat-inspired prototype. Not a Smartcat product or integration.
+A working prototype that checks whether a quiz still works **as a test** after machine translation (EN→RU via Smartcat). It is an independent prototype, not a Smartcat product or integration.
 
-Run `node render.cjs` and open `publish/index.html` in a current desktop browser. The sample mode has seven actual QA examples; publish those excerpts only if you have the rights and approval to do so. In **Open files**, select an English XLSX, its Russian Smartcat XLSX export, and an answer-key JSON. The bundled example files are synthetic.
+## The problem
 
-## Supported import
+Smartcat translates e-learning and compliance courses at scale. Smartcat's own SCORM Studio documentation says it *cannot check course logic*, for example whether a translated question still matches its answers.
 
-- One simple XLSX worksheet per file; 1–100 questions; maximum 4 MiB per input. English headers must be `id, question, option_a, option_b, option_c, option_d`, optionally `feedback` at the end. Target captions can be translated, but column and row order must match. Text cells only. For questions with two options, leave C and D blank.
-- IDs are 1–32 ASCII letters/digits with optional dot, underscore or hyphen; start with a letter/digit. IDs are case-sensitive and must be unique. The two sheets must contain the same ordered IDs. Answer-key order may differ; its ID set must be identical.
-- Key shape: `{"questions":[{"id":"q01","correct_option":"b"}]}`. Only ID and answer letter are used; other metadata is ignored.
-- Unsupported: XLS, XLSM, macros, encrypted or ZIP64 archives, external/hyperlink relationships, formulas, multiple sheets, merged cells, validations, images and other non-flat workbook features. The browser must support ZIP raw deflate via DecompressionStream. Output is JSON, not a patched/reimportable XLSX.
-- The page uses browser memory only and no remote services. The original files remain untouched. Only explicitly accepted target fields go into the edit list, and the full output retains other fields and the key. Save the JSON before refreshing or opening a different dataset.
+A fluent translation can still break an exam:
+- **Giveaways.** The translator adds a helpful gloss to the question, e.g. "(OSHA)" or "(исправление)", and only the correct option repeats it. Test takers can pass by matching words.
+- **Two correct answers.** Two options become synonyms in the translation.
+- **Broken originals.** The source question itself is wrong, and the translation faithfully copies the mistake.
 
-## Private workspace (optional)
+On a real 116-question quiz translated by Smartcat AI, the built-in QA raised **368 warnings and caught none of these**.
 
-Guest mode has no sign-in prompt and never contacts Supabase. An owner may set the Netlify **build** environment value `QA_SUPABASE_PUBLISHABLE_KEY` to the dedicated QA project's browser-publishable key (must start `sb_publishable_`). Do not put it in a repository, and never configure a service-role/secret key. The only permitted connection is the separately verified project origin hardcoded in this package. If omitted, the build CSP disables all connections and the workspace panel reports that it is unavailable. The publishable key is designed to appear in the configured client bundle; authorization comes from authenticated Supabase owner-only RLS, not hiding the public key. Set no wildcard redirect or public registration.
+## What the prototype does
 
-A workspace owner separately provisions approved users a **dedicated QA application account/password**. Dashboard/admin credentials are not supported. The page implements no signup, magic-link or invite sending. On explicit password sign-in, Supabase issues an access token only used in memory. No password, access token or refresh token is written to Web storage, logs or cookies. Reloading, navigation, sign-out or token expiry clears the local token; sign-out is local and does not revoke already-issued access tokens at Supabase. Use the account owner's Supabase controls to revoke access, if needed.
+The workflow takes a few minutes:
+1. Upload the original XLSX, the Smartcat RU export and the answer key.
+2. A **deterministic rule runs instantly**, in the browser, with no AI. It highlights words that the translated question shares only with the correct option, when the original has no such match.
+3. **Check all questions.** Every question goes to an LLM in parallel. A 20-question quiz takes about 15 s and about $0.01 with Claude Haiku 5.5. The LLM checks meaning: is the key still right, did a second option become right, is the original wrong.
+4. The editor sees only the flagged questions, with an explanation and a suggested minimal fix. They accept or reject each one. **Nothing is changed without a human decision.** The export is JSON with the approved edits.
 
-An invited account can explicitly list/open/delete its own snapshots. Saving takes 20–100 rows and up to 512 KiB of decoded quiz text: source, target as last approved, answer letters and any feedback. It does NOT save raw files, comments/evidence, model results or unapproved edits. A stored snapshot is immutable and opening treats its saved target as the current translation; a new save creates a new snapshot. Deletion is permanent and does not change files on your computer. **Run check** still requires a separately approved, configured model adapter.
+## Evaluation
 
-## Deployment
+Two test sets, labeled before any model saw them. There are seven models, a rule, and combinations of the two. Recall, false alarms, latency and cost per 1000 questions are in **[docs/EVAL.md](docs/EVAL.md)**.
 
-`node render.cjs` builds the offline or opted-in variant into `publish/`; Netlify uses the included configuration. Keep public registration and anonymous access disabled in the dedicated Supabase project. The only public sample data is the seven-example set, whose publication must be approved. Before enabling real participant access, verify signed-in owner and second-owner isolation on the deployed app. Mock tests alone do not prove authentication or production persistence.
+Short version:
+- Haiku + rule catches 7/7 translation flaws on the real quiz, with 5% false alarms, at about $0.46 per 1000 questions.
+- On the held-out set, the rule generalizes only partly. That is why it is a hint, not a verdict.
 
-## Netlify live-check candidate (off by default)
+## Run it locally
 
-This candidate is a separate Preview branch; don't replace production before reviewer approval. Follow the [Netlify Functions .mjs documentation](https://docs.netlify.com/build/functions/get-started/) and [function runtime environment guidance](https://docs.netlify.com/build/functions/environment-variables/). No packages or client SDK required. Run offline tests with `node --test tests/live.test.mjs`, `node render.cjs && node tests/editor.cjs`. The no-config browser build uses `connect-src 'none'`. The optional invited workspace retains owner-only sessions, and the guest can still use offline import/export without login or network.
+Requires Node 22 and no packages.
 
-Before configuring a preview, review the SQL in `supabase/003_live_check_budget.sql`. Apply only to the dedicated QA project `htpcjdwaqzeegftujqdm` and only with explicit approval. It adds a fail-closed atomic claim gate, fixed 12 manual checks per invited allowlisted user per UTC day and four seconds between claims. The endpoint consumes a claim before a provider call, including a failed call. A claim allows bounded HTTP retries/fallback inside that single check, not a batch. Do not run `004_verify_live_budget_local.sql` against a shared DB. No SQL changes are made by the application bundle or the build script. If the approved migration is missing, providers are never called.
+```bash
+node demo-server.mjs          # http://localhost:8787
+```
 
-| Deploy context | Variable | Purpose |
-|---|---|---|
-| Builds and Functions, Preview only | `QA_SUPABASE_PUBLISHABLE_KEY` | Dedicated project key, starts `sb_publishable_`. Not a service-role key. Only this intentionally public key is embedded in the frontend. |
-| Builds, Preview only | `QA_DASHBOARD_LIVE_PREVIEW=true` | Allows same-origin calls to the Netlify function. Without it, the live UI stops without requests. |
-| Functions only, Preview only | `QA_LIVE_ENABLED=true`, `QA_LIVE_ALLOWED_USER_IDS` | Server kill switch and comma-separated pre-approved dedicated QA auth UUIDs. The server checks Supabase's user endpoint and permits nonanonymous authenticated users in this list only. No signup/invite from the app. |
-| Functions only, Preview only | `QA_CONFIRMED_FREE_MODELS` | CSV of exact route IDs independently confirmed free for this project/access level. Empty means no free routes. Never assume an API key provides a free entitlement. |
-| Functions only, Preview only | `QA_ALLOW_PAID_DEEPSEEK=true` | Leave unset for a free-only preview. Paid DeepSeek requires server permission plus the user's explicit per-check consent, and is never included in Auto. |
-| Functions only, Preview only | each `*_API_KEY_1` / `*_API_KEY_2` | `GEMINI_API_KEY`, `GROQ_GPT_OSS_API_KEY`, `GROQ_QWEN_API_KEY`, `OPENROUTER_API_KEY`, `NVIDIA_API_KEY`, `DEEPSEEK_API_KEY`, with suffix `_1` / `_2`. Provider keys never belong in a local .env, browser config, repository, logs or build scope. |
+The demo server reads provider keys from `~/smartcat-quiz-qa/.env`, or from `DEMO_ENV_FILE`. Keys stay on your machine. It serves the real dashboard and the real live-check handler (`lib/live.mjs`), without accounts.
 
-Sign in with the dedicated invited QA app account, not any dashboard/admin password. Use **Live check** beside the existing Workspace; choose Auto or a fixed model and press **Run Live Check** on the currently selected question. It sends that question’s EN/RU text, choices, correct-answer marker and feedback only. Do not use data you aren't authorized to share with the selected providers. It does not send raw Excel, the answer-key file, an entire quiz, data to Supabase as part of the model request, or edit a translation. Supabase receives only JWT identity verification and the rate claim in this flow. Nothing goes to a model until explicit Run. The model result is ephemeral and shows requested model, used API route and any fallback; a provider's internal model build is not independently verified.
+Sample files to upload: `site/examples/`.
 
-Manual mode never changes models. Auto only uses independently confirmed free routes; different Groq models are not tried into the same origin's 429 limit. Legitimately alternate credentials only on a known invalid/revoked key-specific 401, never for rate limits, account sharing, free quotas, 403 or billing. Retry-After is honored; long windows skip retrying that route rather than sending early. The function uses fixed provider hosts, passes no client-supplied headers or prompts, follows no redirects, caps body/response size and returns sanitized outcome/timing telemetry only. No raw provider bodies, workbook content or secrets are logged. The paid direct route `deepseek-flash` corresponds to [DeepSeek V4.1 Flash 1214](https://api-docs.deepseek.com/updates/) and is never part of free routes.
+Without the server, `node render.cjs` builds an offline page in `publish/`. It has seven worked examples and import/review/export, and makes no network calls.
 
-Before opening to an invited reviewer, exercise unauthenticated denial, a single approved test question and a manually selected provider in Deploy Preview using the actual invited account. Do not test paid models without paid approval. Migration, real account authorization, provider access, UI render and preview deploy are not verified by mocks.
+## Layout
 
-### Optional language direction
-
-The current editor remains English → Russian and omits optional `source_language` and `target_language`. Custom hosted callers may pass allowlisted BCP 47 tags (for example `fr-CA` and `es-MX`). Tags are looked up in a fixed map before interpolation into the checker; free-text language instructions, unknown tags and locale extensions are rejected. This only changes the live question payload, not the current English/Russian import layout.
-
-The **12 checks per UTC day** cap is for per-user interactive live use only. It does not complete or replace the separately controlled 18-question × model benchmark. No benchmark coverage or timing is inferred from interactive checks; the controlled benchmark requires owner approval, verified provider access and its frozen cohort.
+| Path | What |
+|---|---|
+| `site/index.template.html` | Editor UI: import, rule, review, export |
+| `lib/live.mjs` | Live-check handler: prompt, validation, provider routing |
+| `lib/protocol.mjs` | Checker prompt and response schema |
+| `demo-server.mjs` | Local server for demos |
+| `tests/` | `node --test tests/*.test.mjs` |
+| `docs/EVAL.md` | Evaluation |
+| `docs/internal/` | Deployment and rollout notes (Netlify, Supabase, provider gating) |

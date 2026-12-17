@@ -26,7 +26,7 @@ function mock({queue=[],identity={},quota=true,env=base}={}){
 async function json(r,status){assert.equal(r.status,status);return r.json()}
 test('safe capability options and shutoff',async()=>{
  const {h,trace}=mock();const j=await json(await h(get()),200);
- assert.equal(j.models.length,6);assert.equal(j.models.find(x=>x.id==='deepseek-flash').available,false);assert.equal(j.auto,true);
+ assert.equal(j.models.length,7);assert.equal(j.models.find(x=>x.id==='anthropic/claude-haiku-5.5').available,false);assert.equal(j.models.find(x=>x.id==='deepseek-flash').available,false);assert.equal(j.auto,true);
  assert.ok(!JSON.stringify(j).includes('test-key'));
  assert.equal(trace.length,0);
  const x=mock({env:{}});await json(await x.h(ask()),503);assert.equal(x.trace.length,0);
