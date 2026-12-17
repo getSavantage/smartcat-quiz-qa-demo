@@ -3,16 +3,18 @@ const file=fs.readFileSync('publish/index.html','utf8');
 assert.ok(file.includes('data-public-demo="true"'));
 assert.ok(file.includes("connect-src 'self'"));
 assert.ok(!file.includes('sb_publishable_TEST_SHOULD_NOT_APPEAR'));
-const seen=[];
+const seen=[];let answer;let fail=false;let repair=false;let releaseResponse;
 const fakeFetch=async(url,opts)=>{
  seen.push([url,opts]);
  assert.equal(url,'/api/quiz-live-check');
  assert.ok(!opts.headers?.Authorization);
  if(opts.method==='GET')return new Response(JSON.stringify({public_guest:true,auto:false,fast_keyless:true,models:[{id:'gemini-4-hydrogen',available:true}]}),{status:200});
  const p=JSON.parse(opts.body);
- assert.equal(p.mode,'single');assert.equal(p.model_id,'gemini-4-hydrogen');assert.equal(p.fast_keyless,true);assert.equal(p.gemini_adult_business_ack,true);
+ assert.equal(p.mode,'single');assert.equal(p.model_id,'gemini-4-hydrogen');assert.equal(p.fast_keyless,true);assert.equal(Object.hasOwn(p,'gemini_adult_business_ack'),false);
  assert.ok(p.source.options.every(x=>!x.correct)&&p.target.options.every(x=>!x.correct));
- return new Response(JSON.stringify({result:{id:'q01',verdict:'ok',issue_type:'none',explanation:'Same assessment.'},answer_basis:'provisional_joint_check', proposal:{status:'proposed',candidate_option_id:'b',reason:'Strongest source match.'},meta:{model_used:'gemini-4-hydrogen',http_attempts:1}}),{status:200});
+ await new Promise(resolve=>releaseResponse=resolve);
+ if(fail)return new Response(JSON.stringify({error:'provider_error'}),{status:502});
+ return new Response(JSON.stringify({result:{id:'q01',verdict:repair?'check':'ok',issue_type:repair?'word_repeat_giveaway':'none',explanation:'Same assessment.',...(repair?{repair:{field:'stem',quote:p.target.question.slice(0,8),fixed:'Исправленный вопрос?'}}:{})},answer_basis:'provisional_joint_check', proposal:{status:'proposed',candidate_option_id:'b',reason:'Strongest source match.'},meta:{model_used:'gemini-4-hydrogen',http_attempts:1}}),{status:200});
 };
 class El{
  constructor(tag='div'){Object.assign(this,{tag,children:[],dataset:{},value:'',disabled:false,textContent:'',open:false,style:{},files:[]})}
@@ -22,7 +24,7 @@ class El{
 }
 const ids=Object.fromEntries([...file.matchAll(/<[a-z][^>]*\sid="([a-zA-Z][a-zA-Z0-9-]*)"/g)].map(m=>[m[1],new El()]));
 ids.uploadForm.reset=()=>{for(const id of ['uploadEN','uploadRU','uploadKey'])ids[id].files=[];};
-const env={assert,TextDecoder,AbortSignal,console,fetch:fakeFetch,seen,Blob:class{},window:{addEventListener(){}},document:{getElementById:id=>ids[id],createElement:t=>new El(t)}};
+const env={assert,TextDecoder,AbortSignal,console,fetch:fakeFetch,seen,release:()=>releaseResponse(),setFail:()=>fail=true,setRepair:()=>{fail=false;repair=true},Blob:class{},window:{addEventListener(){}},document:{getElementById:id=>ids[id],createElement:t=>new El(t)}};
 const js=[...file.matchAll(/<script id="(data|import|logic|session-client)">([\s\S]*?)<\/script>/g)].map(m=>m[2]).join('\n');
 vm.runInNewContext(js+`
 (async()=>{
@@ -60,14 +62,38 @@ vm.runInNewContext(js+`
  workspace.signedIn=()=>false;
  await $('openlive').click();assert.equal($('liveRun').disabled,true);assert.match($('liveGate').textContent,/Choose an available model/);
  const groq=$('liveModel').children.map(x=>x.children[0]).find(i=>i.value==='gemini-4-hydrogen');
- groq.checked=true;groq.onchange();assert.equal($('geminiNotice').hidden,false);assert.equal($('liveRun').disabled,true);assert.match($('liveGate').textContent,/acknowledge/);
- await $('liveForm').onsubmit(e);assert.equal(seen.length,1);
- $('geminiAdultAck').checked=true;$('geminiAdultAck').onchange();assert.equal($('liveRun').disabled,false);
- await $('liveForm').onsubmit(e);assert.equal(seen.length,2);assert.match($('liveStatus').textContent,/Provisional answer B/);
+ groq.checked=true;groq.onchange();assert.equal($('liveRun').disabled,false);assert.match($('liveSharing').textContent,/Do not send personal or confidential text/);
+ assert.equal(seen.length,1);
+ const pending=$('liveForm').onsubmit(e);
+ assert.equal(seen.length,2);
+ assert.equal($('liveProgress').hidden,false);assert.equal($('liveRun').textContent,'Checking…');
+ assert.match($('liveStatus').textContent,/1 selected question/);
+ assert.equal($('modehint').textContent,'0 of 1 checked');
+ assert.equal(flat($('segments')).find(n=>n.className==='status').textContent,'Checking…');
+ release();await pending;
+ assert.equal($('liveDialog').open,false);
+ assert.equal($('liveProgress').hidden,true);
+ assert.equal($('modehint').textContent,'1 of 1 checked');
+ assert.equal(flat($('segments')).find(n=>n.className==='status').textContent,'OK');
+ assert.ok(flat($('detail')).some(n=>n.textContent==='Live check · OK · none'));
+ setFail();await $('openlive').click();
+ const failed=$('liveForm').onsubmit(e);release();await failed;
+ assert.equal($('liveDialog').open,true);
+ assert.match($('liveStatus').textContent,/temporarily unavailable/);
+ assert.equal($('modehint').textContent,'1 of 1 checked');
+ setRepair();
+ const flagged=$('liveForm').onsubmit(e);release();await flagged;
+ assert.equal($('liveDialog').open,false);
+ assert.equal(flat($('segments')).find(n=>n.className==='status').textContent,'Needs review');
+ assert.ok(flat($('detail')).some(n=>n.tag==='mark'));
+ flat($('detail')).find(n=>n.textContent==='Use as draft').click();
+ assert.equal(flat($('detail')).find(n=>n.tag==='textarea').value,'Исправленный вопрос?');
+ assert.equal(exportQuiz(DATA,state).approved_edits.length,0);
+
  assert.equal(exportQuiz(DATA,state).rows[0].correct_option,null);
  assert.equal(exportQuiz(DATA,state).rows[0].answer_provenance,'not_specified');
  
 
- console.log('PASS: two required files, no key permitted, unknown export, explicit reviewer provenance and reset, public Gemini disclosure pre-run, checked acknowledgement gates one Run, no login or storage; no key manufactured.');
+ console.log('PASS: two required files, no key permitted, unknown export, explicit reviewer provenance and reset, inline Gemini disclosure, one click to Run, no login or storage; no key manufactured.');
 })()
 `,env).catch(e=>{console.error(e);process.exit(1)});

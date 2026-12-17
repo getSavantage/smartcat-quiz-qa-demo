@@ -15,12 +15,12 @@ const req=(m=G,extra={})=>new Request(path+'?country=GE',{method:'POST',headers:
  body:JSON.stringify({mode:'single',model_id:m,allow_paid:false,source:s,target:t,...extra})});
 const response={id:'q1',status:'proposed',candidate_option_id:'a',reason:'Ripe bananas are yellow.',source_evidence:{stem_quote:'yellow when ripe',option_quote:'Banana'},
  translation:{id:'q1',verdict:'ok',issue_type:'none',explanation:'The same knowledge is tested.'}};
-function rig({forbidGemini=false,e={}}={}){
+function rig({forbidGemini=false,e={},translation}={}){
  const wire=[],read=[];
  const env=new Proxy({...cfg,...e},{get(o,k){read.push(k);if(k==='GEMINI_API_KEY_2'||(forbidGemini&&k==='GEMINI_API_KEY_1'))throw Error('blocked Gemini key read');return o[k];}});
  const io=async(u,o)=>{
   wire.push([u,o]);if(u.includes('/rpc/'))return Response.json('allow');
-  return Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify(response)}}]});
+  return Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify(translation?{...response,translation}:response)}}]});
  };
  return {wire,read,run:makeDeployHandler({env,factory:({env})=>handler({env,io,clock:()=>0,sleep:()=>{throw Error('must not retry')}})})};
 }
@@ -34,25 +34,19 @@ test('disabled, unknown, unsupported, lowercase/spoofed and paid-only regions bl
   assert.equal(x.wire.length,0);assert.ok(!x.read.includes('GEMINI_API_KEY_1'));
  }
 });
-test('trusted GE GET, missing acknowledgement, invalid request and other models never read Gemini key',async()=>{
+test('trusted GE GET, invalid request and other models never read Gemini key',async()=>{
  const x=rig({forbidGemini:true});
  assert.equal((await (await x.run(get(),c('GE'))).json()).models.find(m=>m.id===G).available,true);
- for(const extra of [{},{gemini_adult_business_ack:false}]){
-  assert.equal((await x.run(req(G,extra),c('GE'))).status,403);
- }
  assert.equal((await x.run(req(G,{gemini_adult_business_ack:true,invalid:true}),c('GE'))).status,400);
  assert.equal((await x.run(req(G,{gemini_adult_business_ack:true,source:{...s,question:'Which payload would exploit the service?'}}),c('GE'))).status,400);
  assert.equal(x.wire.length,0);
  for(const id of [Q,R])assert.equal((await x.run(req(id),c('GE'))).status,200);
  assert.ok(!x.read.includes('GEMINI_API_KEY_1'));
 });
-test('trusted allowed GE requires acknowledgement and then sends exact free route with one slot/claim',async()=>{
+test('trusted allowed GE directly sends exact free route with one slot/claim',async()=>{
  const x=rig(),st=await (await x.run(get(),c('GE'))).json();
  assert.equal(st.models.find(m=>m.id===G).available,true);assert.equal(x.wire.length,0);
- for(const extra of [{},{gemini_adult_business_ack:false}]){
-  const r=await x.run(req(G,extra),c('GE'));assert.equal(r.status,403);assert.equal(x.wire.length,0);
- }
- const r=await x.run(req(G,{gemini_adult_business_ack:true}),c('GE'));assert.equal(r.status,200);
+ const r=await x.run(req(G),c('GE'));assert.equal(r.status,200);
  const d=await r.json();assert.equal(d.meta.model_used,G);assert.equal(d.meta.http_attempts,1);
  assert.equal(x.wire.length,2);assert.equal(x.read.filter(k=>k==='GEMINI_API_KEY_1').length,1);assert.match(x.wire[0][0],/claim_quiz_qa_public_guest$/);
  assert.equal(x.wire[1][0],'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions');
@@ -70,10 +64,22 @@ test('unsupported Geo never disables existing Groq Qwen/OpenRouter or causes Gem
  assert.equal(x.wire.length,4);assert.ok(!x.read.includes('GEMINI_API_KEY_1'));
 });
 
-test('missing key fails after exact acknowledged GE request but before quota; readiness flag off has no credential read',async()=>{
+test('missing key fails after exact GE request but before quota; readiness flag off has no credential read',async()=>{
  let x=rig({e:{GEMINI_API_KEY_1:''}});
  assert.equal((await x.run(req(G,{gemini_adult_business_ack:true}),c('GE'))).status,409);
  assert.equal(x.wire.length,0);assert.equal(x.read.filter(k=>k==='GEMINI_API_KEY_1').length,1);
  x=rig({forbidGemini:true,e:{QA_PUBLIC_GEMINI_KEY_READY:'false'}});
  assert.equal((await x.run(req(G,{gemini_adult_business_ack:true}),c('GE'))).status,409);assert.equal(x.wire.length,0);
+});
+
+test('live repair requires an exact unique target quote and a safe edit',async()=>{
+ const repair={field:'stem',quote:'когда созревает',replacement:'в спелом виде'};
+ const issue={id:'q1',verdict:'check',issue_type:'other',explanation:'A test issue.'};
+ for(const [candidate, expected] of [[repair,'Какой фрукт жёлтый, в спелом виде?'],[{...repair,quote:'missing'},undefined],[{...repair,field:'option_d'},undefined],[{...repair,replacement:'<script>'},undefined]]){
+  const x=rig({translation:{...issue,repair:candidate}});
+  const r=await x.run(req(G),c('GE'));assert.equal(r.status,200);
+  const d=await r.json();assert.equal(d.result.verdict,'check');
+  assert.equal(d.result.repair?.fixed,expected);
+  assert.equal(d.meta.http_attempts,1);
+ }
 });
