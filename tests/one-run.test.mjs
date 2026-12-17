@@ -83,7 +83,7 @@ test('isolated smoke reads only OpenRouter slot one; hides key and rejects all a
  const fake='synthetic_slot_one_only';
  const reads=[];
  const cfg={QA_LIVE_ENABLED:'true',QA_LIVE_ALLOWED_USER_IDS:uid,QA_SUPABASE_PUBLISHABLE_KEY:env.QA_SUPABASE_PUBLISHABLE_KEY,
-   QA_CONFIRMED_FREE_MODELS:G+','+R+','+D,QA_OPENROUTER_SMOKE_ONLY:'true',OPENROUTER_API_KEY_1:fake};
+   QA_CONFIRMED_FREE_MODELS:G+','+R+','+D,QA_FAST_KEYLESS_ENABLED:"false",QA_OPENROUTER_SMOKE_ONLY:'true',OPENROUTER_API_KEY_1:fake};
  const guarded=new Proxy(cfg,{get(o,k){reads.push(k);if(!Object.hasOwn(o,k))throw Error('Forbidden environment read');return o[k];}});
  let provider=0,claims=0,permit=true;
  const io=async(url,init)=>{
