@@ -59,7 +59,7 @@ test('guest, not on invited list, quota exhausted or RPC missing denies provider
  x=rig({budget:404});assert.equal((await x.run(ask(R),PROD)).status,503);assert.equal(x.wire.length,2);
 });
 test('scope prevents paid/alternate model in Preview even with inherited config; slot 2 never rotates',async()=>{
- let x=rig({vars:{QA_OPENROUTER_SMOKE_ONLY:'true'}});
+ let x=rig({vars:{QA_OPENROUTER_SMOKE_ONLY:'true',QA_PREVIEW_SMOKE_MODEL:R}});
  const s=await (await x.run(status(),PRE)).json();
  assert.deepEqual(s.models.filter(m=>m.available).map(m=>m.id),[R]);assert.equal(s.auto,false);
  assert.ok(!x.lookups.includes('GEMINI_API_KEY_1')&&!x.lookups.includes('OPENROUTER_API_KEY_2'));
