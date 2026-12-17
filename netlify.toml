@@ -1,2 +1,6 @@
 [build]
-publish = "site"
+command = "node render.cjs"
+publish = "publish"
+
+[functions]
+directory = "netlify/functions"

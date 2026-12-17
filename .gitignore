@@ -4,3 +4,8 @@
 node_modules/
 .netlify/
 __pycache__/
+publish/
+
+*.private.json
+data/eval_results.json
+.qa-private-*
