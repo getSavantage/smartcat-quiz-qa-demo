@@ -52,7 +52,7 @@ test('known key consumes one dispatch and guest has no account-based login path 
 test('no Auto, paid, unapproved routes, guest spoof or missing fallback',async()=>{
  const x=setup();
  for(const p of [{mode:'auto',model_id:null},{model_id:D,allow_paid:true},{model_id:'gemini-4-hydrogen'}]){
-  assert.equal((await x.run(req({...body,...p}),PROD)).status,409);
+  assert.equal((await x.run(req({...body,...p}),PROD)).status,p.model_id===D?403:409);
  }
  assert.equal((await x.run(req(),PRE)).status,503);assert.equal((await x.run(req(),{deploy:{context:'production',published:false}})).status,503);
  assert.equal(x.requests.length,0);
