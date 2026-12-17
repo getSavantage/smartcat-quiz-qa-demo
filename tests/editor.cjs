@@ -4,7 +4,7 @@ class El{
  append(...x){this.children.push(...x)} replaceChildren(...x){this.children=x}
  setAttribute(k,v){this.attrs[k]=v} click(){if(!this.disabled)this.onclick?.()}
 }
-const ids=Object.fromEntries('openlive liveDialog liveStatus liveModel livePaid liveRun liveRunAll liveItem liveConsent liveClose liveForm workspaceDialog workspaceMessage privateWorkspace workspaceOffline workspaceAuth workspaceSigned workspaceWrite workspaceScope workspaceList workspaceClose workspacePassword workspaceSignOut workspaceLabel workspaceEmail workspaceRefresh workspaceSave download issues source all search targetsearch statefilter filterdrawer addfilters collapse counter count segments review preview detail notice modehint sample openupload uploadDialog uploadForm uploadMessage closeupload loadfiles localStatus'.split(' ').map(k=>[k,new El()]));
+const ids=Object.fromEntries('openlive liveDialog liveStatus liveModel livePaid liveRun liveRunAll logicChip liveItem liveConsent liveClose liveForm workspaceDialog workspaceMessage privateWorkspace workspaceOffline workspaceAuth workspaceSigned workspaceWrite workspaceScope workspaceList workspaceClose workspacePassword workspaceSignOut workspaceLabel workspaceEmail workspaceRefresh workspaceSave download issues source all search targetsearch statefilter filterdrawer addfilters collapse counter count segments review preview detail notice modehint sample openupload uploadDialog uploadForm uploadMessage closeupload loadfiles localStatus'.split(' ').map(k=>[k,new El()]));
 const ctx={assert,console,Event:class{},window:{dispatchEvent(){},addEventListener(){}},Blob:class{constructor(x){this.raw=x.join('')}},URL:{createObjectURL(x){ctx.download=x.raw;return 'blob:demo'},revokeObjectURL(){}},setTimeout:f=>f(),document:{getElementById:k=>ids[k],createElement:t=>new El(t)}};
 const src=fs.readFileSync('publish/index.html','utf8');
 const js=[...src.matchAll(/<script id="(data|logic|session-client)">([\s\S]*?)<\/script>/g)].map(x=>x[2]).join('\n');
@@ -12,7 +12,7 @@ vm.runInNewContext(js+`
 const flat=e=>[e,...e.children.filter(x=>x&&typeof x==='object').flatMap(flat)];
 const click=(e,t)=>flat(e).find(x=>x.textContent===t).click();
 assert.equal(DATA.rows.length,7);
-assert.equal($('segments').children.length,6);
+assert.equal($('segments').children.length,7);
 const item=DATA.rows.find(r=>r.uid==='Cybersecurity:q065');
 $('segments').children.find(x=>x.dataset.uid===item.uid).click();
 click($('detail'),'Accept fix');
@@ -32,6 +32,6 @@ let got=JSON.parse(download);assert.equal(got.approved_edits.length,2);assert.eq
 assert.equal(JSON.stringify(got.rows[0].en),JSON.stringify(r.en));
 assert.equal(JSON.stringify(got.rows[1].ru),JSON.stringify(r2.ru));
 assert.equal(got.rows[0].correct_option,r.correct_option);assert.equal(got.rows[0].ru.feedback,r.ru.feedback);
-setDataset(SAMPLE,false);assert.equal($('segments').children.length,6);
+setDataset(SAMPLE,false);assert.equal($('segments').children.length,7);
 console.log('PASS: sample acceptance/q06 source-only; upload stays unchecked; draft excluded, manual two-field accept/preview/download, source/feedback/key unchanged, sample switch.');
 `,ctx);
