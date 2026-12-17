@@ -78,3 +78,37 @@ test('auth/429 never rotates a model or key inside this one-click route',async()
   assert.equal(x.mock.length,1);assert.equal(x.mock[0].opts.headers.Authorization,'Bearer test_g1');
  }
 });
+
+test('isolated smoke reads only OpenRouter slot one; hides key and rejects all alternate routes',async()=>{
+ const fake='synthetic_slot_one_only';
+ const reads=[];
+ const cfg={QA_LIVE_ENABLED:'true',QA_LIVE_ALLOWED_USER_IDS:uid,QA_SUPABASE_PUBLISHABLE_KEY:env.QA_SUPABASE_PUBLISHABLE_KEY,
+   QA_CONFIRMED_FREE_MODELS:G+','+R+','+D,QA_OPENROUTER_SMOKE_ONLY:'true',OPENROUTER_API_KEY_1:fake};
+ const guarded=new Proxy(cfg,{get(o,k){reads.push(k);if(!Object.hasOwn(o,k))throw Error('Forbidden environment read');return o[k];}});
+ let provider=0,claims=0,permit=true;
+ const io=async(url,init)=>{
+   if(url.endsWith('/auth/v1/user'))return Response.json({id:uid,role:'authenticated',is_anonymous:false});
+   if(url.includes('/rpc/')){claims++;return Response.json(permit);}
+   assert.match(url,/^https:\/\/openrouter\.ai\//);
+   assert.equal(init.headers.Authorization,'Bearer '+fake);
+   provider++;return response(provider===1?proposal:{...result,explanation:'This contains '+fake});
+ };
+ const h=handler({env:guarded,io,clock:()=>0,sleep:()=>{throw Error('No retry')}});
+ const g=await h(new Request('https://preview.invalid/api/quiz-live-check'));
+ const status=await g.json();
+ assert.equal(status.auto,false);
+ assert.deepEqual(status.models.filter(x=>x.available).map(x=>x.id),[R]);
+ assert.ok(!JSON.stringify(status).includes(fake));
+ assert.equal((await h(req({...body,model_id:R},'invalid'))).status,401);
+ assert.equal((await h(req(body))).status,409);
+ assert.equal((await h(req({...body,mode:'auto',model_id:null}))).status,409);
+ permit=false;
+ assert.equal((await h(req({...body,model_id:R}))).status,429);
+ assert.equal(provider,0);
+ permit=true;
+ const r=await h(req({...body,model_id:R}));
+ assert.equal(r.status,502);
+ assert.equal(provider,2);assert.equal(claims,2);
+ assert.ok(!(await r.text()).includes(fake));
+ assert.deepEqual([...new Set(reads.filter(k=>String(k).includes('API_KEY')))],['OPENROUTER_API_KEY_1']);
+});
