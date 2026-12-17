@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const file=fs.readFileSync('site/index.template.html','utf8').replace('__DASHBOARD_LIVE_PREVIEW__','true').replace('__PRIVATE_QA_PUBLIC_KEY__','"sb_publishable_fake_test_only_12345"');
+const file=fs.readFileSync('site/index.template.html','utf8').replaceAll('__PUBLIC_GUEST_MODE__','false').replace('__DASHBOARD_LIVE_PREVIEW__','true').replace('__PRIVATE_QA_PUBLIC_KEY__','"sb_publishable_fake_test_only_12345"');
 class El{
  constructor(tag='div'){Object.assign(this,{tag,children:[],dataset:{},value:'',disabled:false,textContent:'',open:false,style:{},files:[]})}
  append(...x){this.children.push(...x)} replaceChildren(...x){this.children=x}
