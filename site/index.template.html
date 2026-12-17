@@ -205,8 +205,85 @@ body{font:13px/20px Inter,Helvetica,Arial,sans-serif;color:#202020;height:100dvh
 #liveModel:focus-visible{outline:2px solid #8160d1;outline-offset:1px}#liveDialog #livePaid:not([hidden]){display:flex;gap:7px;align-items:flex-start;margin:8px 0 2px;color:#5f4f49}#liveDialog #livePaid input{flex:none;margin:3px 0 0}
 #liveStatus{margin:7px 0 0;color:#635874;font-size:12px;line-height:17px;overflow-wrap:anywhere}#liveStatus:empty{display:none}#liveDialog .actions{justify-content:flex-end;gap:7px;margin:12px 0 0}#liveDialog .actions button{min-height:30px;padding:4px 10px;font-size:13px}
 @media(max-width:560px){.top{flex-wrap:wrap;row-gap:3px;padding:4px 7px}.top-actions,.top-right{gap:5px}.top-right{margin-left:auto}.top-actions button,.top-right button{font-size:12px;padding-inline:5px}.top .top-right .progresslabel{gap:5px}.top .top-right .progresslabel b,.top .top-right .soft{font-size:12px}}
+
+#liveDialog{width:min(446px,calc(100vw - 22px))}
+#liveModels{min-width:0;margin:0;padding:0;border:0}
+#liveModels legend{padding:0 0 4px;font:600 13px/18px Inter,Helvetica,Arial,sans-serif;color:#51495e}
+#liveModel.provider-list{height:auto;box-sizing:border-box;display:grid;gap:0;padding:0;border:1px solid #e7e0ef;border-radius:6px;background:#fff;overflow:hidden}
+#liveModel .provider-option{position:relative;display:block;margin:0;padding:0;cursor:pointer}
+.provider-option+.provider-option{border-top:1px solid #f1eef5}
+.provider-option .provider-radio{position:absolute;opacity:0;inset:0;margin:0;width:100%;max-width:none;height:100%;cursor:pointer}
+.provider-option .provider-row{display:grid;grid-template-columns:15px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:30px;padding:4px 8px;box-sizing:border-box;color:#393245}
+.provider-option:hover .provider-row{background:#faf8ff}
+.provider-option .provider-radio:checked+.provider-row{background:#f4effc;color:#6844b5}
+.provider-option .provider-radio:focus-visible+.provider-row{outline:2px solid #8160d1;outline-offset:-2px}
+.provider-choice-text{font-weight:600;line-height:16px;font-size:12px}
+.provider-status{margin-left:4px;white-space:nowrap;font-size:10.5px;line-height:15px;color:#746b81}
+.provider-icon{height:13px;width:13px;border:1px solid #d8cde9;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font-size:10px;font-weight:700;color:transparent}
+.provider-radio:checked+.provider-row .provider-icon{border-color:#8160d1;color:white;background:#8160d1}
+.provider-paid{display:inline-block;font-weight:600;font-size:9px;line-height:13px;padding:0 4px;margin-left:4px;border-radius:3px;background:#fff1dc;color:#7a550e;vertical-align:1px}
+#liveGate{margin:7px 0 0;color:#675d76;font-size:12px;line-height:17px}
+#liveGate:empty{display:none}
+@media(max-width:400px){.provider-option .provider-row{padding-inline:6px;gap:5px}.provider-status{font-size:9.5px}.provider-choice-text{font-size:11.5px}}
+
+.top-actions button,.top-right button{font-size:13px;padding:0 6px;height:27px;min-height:27px;line-height:17px;box-sizing:border-box}
+.top-actions .upload-action{display:inline-flex;align-items:center;gap:4px;color:#6844b5;background:#f9f7fc}
+.top-actions .upload-action svg{display:block;flex:none}
+.tools{align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools button{display:inline-flex;align-items:center;justify-content:center;gap:2px;flex:0 0 auto;position:relative;height:28px;min-height:28px;padding:0;margin:0;line-height:0;box-sizing:border-box}
+.tools button svg{display:block;flex:0 0 16px;width:16px;height:16px;margin:0;transform:none}
+.tools button svg:nth-child(2){flex:0 0 10px;width:10px;height:10px}
+.tools button:nth-child(11) svg:nth-child(2),.tools button:nth-child(2) svg:nth-child(2){align-self:center}
+.tools button:disabled:hover,.tools button:disabled:focus{background:transparent;transform:none;border:0}
+#drawerMain #segments{min-height:0}
+#resizeDetail{position:relative;flex:0 0 8px;height:8px;cursor:row-resize;touch-action:none;user-select:none;padding:0;background:white}
+#resizeDetail::after{content:'';position:absolute;inset:3px auto auto calc(50% - 18px);width:36px;height:2px;border-radius:3px;background:#d6cde5}
+#resizeDetail:hover::after,#resizeDetail:focus-visible::after,#resizeDetail.is-dragging::after{background:#8160d1}
+#resizeDetail:focus-visible{outline:1px solid #8160d1;outline-offset:-1px}
+#resizeDetail[hidden],#drawerMain #detail[hidden]{display:none}
+#drawerMain #detail{flex:0 0 auto;min-height:0;height:min(215px,max(0px,calc(100% - 149px)));overflow:auto;overscroll-behavior:contain}
+@media(max-width:560px){.top-actions button,.top-right button{font-size:12px;padding:0 5px}.top-actions .upload-action{gap:3px}.top-actions .upload-action svg{width:12px;height:12px}}
+
+#uploadDialog{box-sizing:border-box;width:min(478px,calc(100vw - 22px));max-width:none;padding:17px 18px 14px;border-color:#e8e4ef;color:#2c2934;font:13px/20px Inter,Helvetica,Arial,sans-serif}
+#uploadDialog h2{font-size:17px;font-weight:600;line-height:23px}#uploadIntro{margin:4px 0 10px;color:#565267}
+.upload-list{list-style:none;margin:0;padding:0;border:1px solid #ebe6f2;border-radius:6px}
+.upload-line{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 9px}
+.upload-line+.upload-line{border-top:1px solid #f2eff5}
+.upload-num{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f1ebfa;color:#6947b6;font-weight:600;font-size:11px}
+.upload-copy{display:grid;min-width:0;line-height:17px;color:#6b6376;font-size:12px}.upload-copy b{color:#35303f;font-size:13px;font-weight:600}
+.upload-copy .upload-filename{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6748a6;font-weight:600}
+.upload-copy .upload-filename[hidden]{display:none}
+#uploadDialog .upload-choose{position:relative;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:3px 8px;min-height:26px;border:1px solid #e3dbea;border-radius:4px;color:#6844b5;background:#fff;white-space:nowrap;font-size:12px;cursor:pointer}
+#uploadDialog .upload-choose:hover{background:#f9f7fc}
+#uploadDialog .upload-choose:focus-within{outline:2px solid #8160d1;outline-offset:1px}
+#uploadDialog .upload-choose input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#uploadDialog .upload-privacy{margin:7px 0;color:#6b6376;font-size:12px;line-height:17px}
+#uploadDialog details{margin:5px 0;font-size:12px;color:#6b6376}
+#uploadDialog summary{font-weight:600;color:#615373}
+#uploadDialog code{overflow-wrap:anywhere}
+#uploadDialog .upload-samples{margin:9px 0 0;padding:8px 0 0;border-top:1px solid #ede8f3}
+#uploadDialog .upload-samples h3{font-size:13px;margin:0;font-weight:600}
+#uploadDialog .upload-samples p{margin:2px 0 4px;color:#6b6376;font-size:12px}
+#uploadDialog .upload-links{display:flex;flex-wrap:wrap;gap:2px 10px}
+#uploadDialog a{color:#6844b5;text-decoration:underline;text-underline-offset:2px;font-weight:600;font-size:11.5px}
+#uploadDialog .actions{justify-content:flex-end;align-items:center;margin-top:9px}
+#uploadDialog .actions button{min-height:29px}
+#uploadCount{margin-right:auto;font-weight:600;font-size:12px;color:#685c75}
+#uploadMessage{margin:5px 0;color:#8d3037;overflow-wrap:anywhere}#uploadMessage:empty{display:none}
+@media(max-width:370px){#uploadDialog{padding:13px 11px}.upload-line{padding-inline:6px;gap:5px}#uploadDialog .upload-choose{padding-inline:6px}}
+#uploadDialog .upload-line{grid-template-columns:22px minmax(0,1fr) auto auto}#uploadDialog .upload-example{white-space:nowrap;text-align:right}
+@media(max-width:400px){#uploadDialog .upload-line{grid-template-columns:20px minmax(0,1fr) auto;row-gap:2px}#uploadDialog .upload-example{grid-column:3;grid-row:2;line-height:14px}#uploadDialog .upload-num,#uploadDialog .upload-copy{grid-row:1/3}}
+
+#uploadDialog .upload-key-section{margin:7px 0;border:1px solid #ede8f3;border-radius:6px;padding:5px 8px}
+#answerKeySection summary{display:flex;justify-content:space-between;cursor:pointer}#answerKeySection summary::before{content:'›';margin-right:5px}#answerKeySection[open] summary::before{content:'⌄'}
+#keyFileStatus{margin-left:auto;color:#766985;font-weight:400}#answerKeySection .upload-line{margin:5px -5px 0;padding-block:4px}
+#answerKeySection p{margin:4px 3px;font-size:11.5px}
+.answer-editor{border-top:1px solid #ece6f3;border-bottom:1px solid #ece6f3;padding:5px 0;margin:5px 0;color:#565267}
+.answer-status{padding-left:7px;color:#6b509a;font-size:12px}.answer-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.answer-actions button,.answer-actions select{font-size:12px;padding:2px 5px;border:1px solid #e2d8ec;border-radius:4px}.answer-actions select{min-height:24px;background:white}
 </style></head><body>
-<header class="top"><div class="top-actions" aria-label="Editor actions"><button id="openlive" aria-haspopup="dialog">Live check</button><button id="openupload" aria-haspopup="dialog">Open files</button><button id="privateWorkspace" aria-haspopup="dialog" title="Optional private saved sessions">Workspace</button><button id="sample" hidden>Sample</button></div><div class="top-right"><span class="progresslabel"><i class="bar"></i><b>All stages</b><span class="soft" id="modehint">7 worked examples</span></span><button id="download" title="Export the full reviewed quiz as JSON">Download JSON</button></div></header><nav class="tools" aria-label="Reference toolbar"><button disabled class="faint" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h14M2 9h10M2 13h14"/></svg></button><button disabled class="green" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:39px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l3 3 8-8M15 9v6H2V3h9"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4 4-4"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8V5a4 4 0 0 1 8 0v3M4 8h10v8H4z"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3H8v10m-4-3 4 4 4-4m-1 5h4"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 4 16M13 2l-2 14M2 6h14M2 12h14"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 2 8l5 4M2 8h9a4 4 0 0 1 4 4v3"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m11 4 5 4-5 4m5-4H7a4 4 0 0 0-4 4v3"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:39px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h7m-7 4h12m-4-4 4 4-4 4"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4 4-4"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:39px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2a7 7 0 1 0 .1 0M7 7l4 4m-4 0 4-4"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4 4-4"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3-5 3 5M3 5h4m4 12V9h2a2 2 0 0 1 0 4h-2m2 0a2 2 0 0 1 0 4h-2"/></svg></button><button disabled class="purple" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:47px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h14M2 9h11M2 13h14"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1 3 10h5l-1 7 8-10H9z"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h5l-2-3a6 6 0 1 1 8 0l-2 3h5"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h9m-4 0v10M2 8h7m-4 0v8"/></svg></button><button disabled class="faint" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5-4 4 4 4m8-8 4 4-4 4M10 3 8 15"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:39px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v10m3-10h4l5 5-5 5H6z"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4 4-4"/></svg></button><button disabled class="faint" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h12v12H3zM8 3v12"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h12M3 7h12m-9 3-4 3 4 3m6-6 4 3-4 3M2 13h14"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:39px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h10v12H4zm0 12h10v2H4"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4 4-4"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 3 7l4 4M3 7h7c3 0 4 2 4 4v4H6"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 14 4m-12 12 2-7 6-6q6-4 5 3l-6 7z"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6l1 2 1-2h6v10h-6l-1 2-1-2H2zM9 6v10"/></svg></button><button disabled class="faint" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9v11H3zm3-3h9v11"/></svg></button><button disabled class="faint" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h5v5H3zm7 7h5v5h-5m2-12h3v4M3 11v4h4"/></svg></button><span class="spacer"></span><span class="linklike">Independent QA demo · not affiliated with Smartcat</span></nav><section class="filters" aria-label="Search and filters"><span class="filtericon"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10m4 9 4 4"/></svg></span><input id="search" type="search" placeholder="Search in source" aria-label="Search in source"><input id="targetsearch" type="search" placeholder="Search in target" aria-label="Search in target"><select id="statefilter" aria-label="Filter by review state"><option value="">Any review state</option><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option></select><span id="counter" class="extra muted"></span><span class="spacer"></span><span id="count"></span><button id="addfilters" aria-expanded="false">☰ &nbsp; Add filters</button></section><div id="filterdrawer" class="filterdrawer" hidden><button id="issues">Translation checks · 6</button><button id="source">Source issue · 1</button><button id="all">All examples · 7</button></div><main><section id="segments" aria-label="Numbered segments"></section><nav class="paneltabs" role="tablist" aria-label="Selected segment panel"><button role="tab" disabled title="Unavailable in the offline demo">Suggestions</button><button role="tab" disabled title="Unavailable in the offline demo">Concordance search</button><button role="tab" disabled title="Unavailable in the offline demo">Revisions</button><button role="tab" id="review">QA check</button><button role="tab" disabled title="Unavailable in the offline demo">Segment comments</button><button role="tab" disabled title="Unavailable in the offline demo">Document comments</button><button role="tab" id="preview">Preview</button><button disabled class="more" aria-label="More options unavailable">⋮</button><button class="collapse" id="collapse" aria-label="Collapse lower panel">⌄</button></nav><div id="detail" role="tabpanel"></div></main><dialog id="uploadDialog" aria-labelledby="uploadTitle"><form id="uploadForm"><h2 id="uploadTitle">Open your quiz</h2><p>Choose the original English XLSX, the untouched Smartcat Russian XLSX, and the answer key JSON. Files are processed in this browser and are not uploaded to a server.</p><label>English source XLSX <input id="uploadEN" type="file" accept=".xlsx" required></label><label>Russian translation XLSX <input id="uploadRU" type="file" accept=".xlsx" required></label><label>Answer key JSON <input id="uploadKey" type="file" accept=".json" required></label><details><summary>Supported file structure</summary><p>One worksheet, 1–100 questions. English headers: <code>id, question, option_a, option_b, option_c, option_d</code> with optional <code>feedback</code>. The target must preserve column order and IDs; target captions can be translated. IDs must match exactly, including order, across the XLSX files. The key can be in any order and must contain <code>{"questions":[{"id":"q01","correct_option":"b"}]}</code>. Two-option questions may leave C and D blank.</p><p>Up to 4 MiB per file. Text cells only. No formulas, macros, merged cells, or external hyperlinks.</p><p><a href="examples/source.xlsx" download>Example source</a> · <a href="examples/translated.xlsx" download>Example translation</a> · <a href="examples/key.json" download>Example key</a></p></details><p id="uploadMessage" role="alert"></p><div class="actions"><button type="submit" id="loadfiles" class="primary">Open in editor</button><button id="closeupload" type="button">Cancel</button></div></form></dialog><dialog id="workspaceDialog" aria-labelledby="workspaceTitle"><h2 id="workspaceTitle">Private workspace</h2>
+<header class="top"><div class="top-actions" aria-label="Editor actions"><button id="openlive" aria-haspopup="dialog">Live check</button><button id="openupload" aria-haspopup="dialog" class="upload-action"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3 9v4h10V9"/></svg><span>Upload files</span></button><button id="privateWorkspace" aria-haspopup="dialog" title="Optional private saved sessions">Workspace</button><button id="sample" hidden>Sample</button></div><div class="top-right"><span class="progresslabel"><i class="bar"></i><b>All stages</b><span class="soft" id="modehint">7 worked examples</span></span><button id="download" title="Export the full reviewed quiz as JSON">Download JSON</button></div></header><nav class="tools" aria-label="Reference toolbar"><button disabled class="faint" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h14M2 9h10M2 13h14"/></svg></button><button disabled class="green" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:39px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l3 3 8-8M15 9v6H2V3h9"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4 4-4"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8V5a4 4 0 0 1 8 0v3M4 8h10v8H4z"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3H8v10m-4-3 4 4 4-4m-1 5h4"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 4 16M13 2l-2 14M2 6h14M2 12h14"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 2 8l5 4M2 8h9a4 4 0 0 1 4 4v3"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m11 4 5 4-5 4m5-4H7a4 4 0 0 0-4 4v3"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:39px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h7m-7 4h12m-4-4 4 4-4 4"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4 4-4"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:39px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2a7 7 0 1 0 .1 0M7 7l4 4m-4 0 4-4"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4 4-4"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3-5 3 5M3 5h4m4 12V9h2a2 2 0 0 1 0 4h-2m2 0a2 2 0 0 1 0 4h-2"/></svg></button><button disabled class="purple" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:47px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h14M2 9h11M2 13h14"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1 3 10h5l-1 7 8-10H9z"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h5l-2-3a6 6 0 1 1 8 0l-2 3h5"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h9m-4 0v10M2 8h7m-4 0v8"/></svg></button><button disabled class="faint" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5-4 4 4 4m8-8 4 4-4 4M10 3 8 15"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:39px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v10m3-10h4l5 5-5 5H6z"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4 4-4"/></svg></button><button disabled class="faint" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h12v12H3zM8 3v12"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h12M3 7h12m-9 3-4 3 4 3m6-6 4 3-4 3M2 13h14"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:39px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h10v12H4zm0 12h10v2H4"/></svg><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 4 4-4"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 3 7l4 4M3 7h7c3 0 4 2 4 4v4H6"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 14 4m-12 12 2-7 6-6q6-4 5 3l-6 7z"/></svg></button><button disabled class="" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6l1 2 1-2h6v10h-6l-1 2-1-2H2zM9 6v10"/></svg></button><button disabled class="faint" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9v11H3zm3-3h9v11"/></svg></button><button disabled class="faint" title="Unavailable in the offline demo" aria-label="Unavailable toolbar control" style="width:28px"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h5v5H3zm7 7h5v5h-5m2-12h3v4M3 11v4h4"/></svg></button></nav><section class="filters" aria-label="Search and filters"><span class="filtericon"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10m4 9 4 4"/></svg></span><input id="search" type="search" placeholder="Search in source" aria-label="Search in source"><input id="targetsearch" type="search" placeholder="Search in target" aria-label="Search in target"><select id="statefilter" aria-label="Filter by review state"><option value="">Any review state</option><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option></select><span id="counter" class="extra muted"></span><span class="spacer"></span><span id="count"></span><button id="addfilters" aria-expanded="false">☰ &nbsp; Add filters</button></section><div id="filterdrawer" class="filterdrawer" hidden><button id="issues">Translation checks · 6</button><button id="source">Source issue · 1</button><button id="all">All examples · 7</button></div><main id="drawerMain"><section id="segments" aria-label="Numbered segments"></section><div id="resizeDetail" role="separator" tabindex="0" aria-label="Resize lower panel" aria-controls="detail" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="280" aria-valuenow="190" title="Drag or use Up, Down, Home, and End"></div><nav class="paneltabs" role="tablist" aria-label="Selected segment panel"><button role="tab" disabled title="Unavailable in the offline demo">Suggestions</button><button role="tab" disabled title="Unavailable in the offline demo">Concordance search</button><button role="tab" disabled title="Unavailable in the offline demo">Revisions</button><button role="tab" id="review">QA check</button><button role="tab" disabled title="Unavailable in the offline demo">Segment comments</button><button role="tab" disabled title="Unavailable in the offline demo">Document comments</button><button role="tab" id="preview">Preview</button><button disabled class="more" aria-label="More options unavailable">⋮</button><button class="collapse" id="collapse" aria-controls="detail" aria-expanded="true" aria-label="Collapse lower panel">⌄</button></nav><div id="detail" role="tabpanel"></div></main><dialog id="uploadDialog" aria-labelledby="uploadTitle" aria-describedby="uploadIntro"><form id="uploadForm"><h2 id="uploadTitle">Upload a quiz</h2><p id="uploadIntro">Add the original and translated files for the same quiz. Choose them one at a time.</p><ol class="upload-list"><li class="upload-line"><span class="upload-num" aria-hidden="true">1</span><div class="upload-copy"><b id="uploadENtitle">Original quiz (.xlsx)</b><span id="uploadENhint">Questions before translation</span><span id="uploadENname" class="upload-filename" hidden></span></div><label class="upload-choose"><span id="uploadENchoose" aria-hidden="true">Choose file</span><input id="uploadEN" type="file" accept=".xlsx" required aria-labelledby="uploadENtitle" aria-describedby="uploadENhint uploadENname"></label><a class="upload-example" href="examples/source.xlsx" download aria-label="Download original quiz example">Download example</a></li><li class="upload-line"><span class="upload-num" aria-hidden="true">2</span><div class="upload-copy"><b id="uploadRUtitle">Translated quiz (.xlsx)</b><span id="uploadRUhint">Export from Smartcat</span><span id="uploadRUname" class="upload-filename" hidden></span></div><label class="upload-choose"><span id="uploadRUchoose" aria-hidden="true">Choose file</span><input id="uploadRU" type="file" accept=".xlsx" required aria-labelledby="uploadRUtitle" aria-describedby="uploadRUhint uploadRUname"></label><a class="upload-example" href="examples/translated.xlsx" download aria-label="Download translated quiz example">Download example</a></li></ol><details id="answerKeySection" class="upload-key-section"><summary>Have an answer key? <span id="keyFileStatus">Optional</span></summary><div class="upload-line"><span class="upload-num" aria-hidden="true">+</span><div class="upload-copy"><b id="uploadKeytitle">Answer key (.json)</b><span id="uploadKeyhint" title='Example entry: {"id":"q01","correct_option":"b"}'>Lists the correct option for every question ID</span><span id="uploadKeyname" class="upload-filename" hidden></span></div><label class="upload-choose"><span id="uploadKeychoose" aria-hidden="true">Choose file</span><input id="uploadKey" type="file" accept=".json" aria-labelledby="uploadKeytitle" aria-describedby="uploadKeyhint uploadKeyname"></label><a class="upload-example" href="examples/key.json" download aria-label="Download answer key example">Download example</a></div><p>Add JSON if you have it. An optional <code>correct_option</code> column in the original XLSX also works. If neither gives an answer, it stays unspecified.</p></details><p class="upload-privacy">Files stay in this browser unless you explicitly run a live check or save a private snapshot.</p><details><summary>File format details</summary><p>One worksheet, 1–100 questions. English headers: <code>id, question, option_a, option_b, option_c, option_d</code> with optional <code>feedback</code>. You can add <code>correct_option</code> after the required columns in the original only, before or after feedback. Use A–D or leave the answer blank. The target must preserve quiz column order and IDs; target captions can be translated. IDs must match exactly, including order, across the XLSX files. If supplied, the key must cover the same IDs (in any order) and contain <code>{"questions":[{"id":"q01","correct_option":"b"}]}</code>. Two-option questions may leave C and D blank.</p><p>Up to 4 MiB per file. Text cells only. No formulas, macros, merged cells, or external hyperlinks.</p></details><section class="upload-samples" aria-labelledby="sampleFilesTitle"><h3 id="sampleFilesTitle">Try the sample files</h3><p>The two workbooks are a matched sample quiz. Its optional answer key is in the section above.</p></section><p id="uploadMessage" role="alert"></p><div class="actions"><span id="uploadCount" role="status" aria-live="polite">0/2 required files selected</span><button id="closeupload" type="button">Cancel</button><button type="submit" id="loadfiles" class="primary" disabled>Open in editor</button></div></form></dialog><dialog id="workspaceDialog" aria-labelledby="workspaceTitle"><h2 id="workspaceTitle">Private workspace</h2>
 <p id="workspaceOffline">Local review works without signing in. Private sessions are unavailable in this build.</p>
 <form id="workspaceAuth" hidden autocomplete="off"><p>Use your dedicated invited QA account. Do not enter your Supabase dashboard or administrator password. There is no signup on this page.</p>
 <label>Invited email <input id="workspaceEmail" type="email" maxlength="254" required autocomplete="username"></label>
@@ -216,7 +293,7 @@ body{font:13px/20px Inter,Helvetica,Arial,sans-serif;color:#202020;height:100dvh
 <form id="workspaceSave"><label>Session title <input id="workspaceLabel" maxlength="120" required></label><button id="workspaceWrite" type="submit">Save session</button></form>
 <p id="workspaceScope"></p><div class="actions"><button id="workspaceRefresh">Refresh sessions</button><button id="workspaceSignOut">Sign out</button></div>
 <ul id="workspaceList" aria-label="Your saved sessions"></ul></section>
-<p id="workspaceMessage" role="status"></p><button id="workspaceClose" type="button">Close</button></dialog><dialog id="liveDialog" aria-labelledby="liveTitle" aria-describedby="liveSharing"><h2 id="liveTitle">Live assessment check</h2><p class="live-id"><span>Selected question</span><b id="liveItem"></b></p><p id="liveSharing">Only this question’s source, translation, options, answer and feedback go to the selected provider(s). No files or other questions are sent.</p><form id="liveForm"><label class="live-model" for="liveModel">Model</label><select id="liveModel" aria-describedby="liveStatus"></select><label id="livePaid" hidden><input id="liveConsent" type="checkbox"> I approve paid DeepSeek use for this question. Each attempt may incur a charge.</label><p id="liveStatus" role="status"></p><div class="actions"><button id="liveClose" type="button">Close</button><button id="liveRun" class="primary" type="submit">Run Live Check</button></div></form></dialog><footer class="footer"><span id="notice" role="status"></span></footer><span id="localStatus" role="status"></span><script id="data">const SAMPLE={"meta":{},"rows":[{"uid":"OSHA:q01","id":"q01","dataset":"OSHA","correct_option":"a","en":{"stem":"The Occupational Safety and Health Administration is: (page 2)","option_a":"An agency of the US government under the Department of Labor who has the responsibility of ensuring safety at work and a healthful work environment. It is known by the acronym OSHA.","option_b":"The principal federal agency for health research in the United States. It is known by the acronym NIH.","option_c":"The US agency charged with tracking and investigating public health trends. It is known by the acronym CDC.","option_d":"Responsible for protecting the public health by ensuring the safety of our nation's food supply, cosmetics, and products that emit radiation. It is known by the acronym FDA."},"ru":{"stem":"Управление по охране труда и производственной санитарии (OSHA) — это: (стр. 2)","option_a":"Агентство правительства США при Министерстве труда, отвечающее за обеспечение безопасности труда и здоровых условий на рабочем месте. Известно под акронимом OSHA.","option_b":"Основное федеральное агентство по медицинским исследованиям в США. Известно под акронимом NIH.","option_c":"Агентство США, ответственное за отслеживание и исследование тенденций в сфере общественного здравоохранения. Известно под акронимом CDC.","option_d":"Отвечает за охрану здоровья населения путем обеспечения безопасности продуктов питания, косметики и приборов, излучающих радиацию. Известно под акронимом FDA."},"checker":{"verdict":"check","issue_type":"word_repeat_giveaway","explanation":"The Russian stem adds “(OSHA)” after the translated agency name, and only the keyed option repeats “Known by the acronym OSHA.” Test-takers can therefore answer by matching the acronym rather than knowing OSHA’s role, a cue not present in the English stem."},"review":{"field":"stem","highlight":"(OSHA)","why":"Аббревиатура OSHA появилась в вопросе и повторяется в правильном ответе.","suggested_fix":"Управление по охране труда и производственной санитарии — это: (стр. 2)","label":"Подсказка в вопросе","borderline":false,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item preserves the stem, all four options, and the single correct answer: OSHA is the workplace-safety agency under the U.S. Department of Labor. The translation differences are natural paraphrases and do not affect answer validity or difficulty.","model_rationale":"Removed “(OSHA)” from the Russian stem so test-takers cannot identify the keyed option merely by matching the repeated acronym. The revised stem means “The Occupational Safety and Health Administration is: (page 2),” preserving the source content."}},{"uid":"OSHA:q06","id":"q06","dataset":"OSHA","correct_option":"c","en":{"stem":"Hepatitis is NOT spread: (page 4)","option_a":"By direct contact with blood or open sores of an infected person.","option_b":"By exposure to blood from needlesticks or other sharp instruments of an infected person.","option_c":"Through food, water, sharing eating utensils, breastfeeding, hugging, kissing, hand holding, coughing, or sneezing.","option_d":"By sharing such items as toothbrushes, razors, or medical equipment, such as a glucose monitor with an infected person."},"ru":{"stem":"Гепатит НЕ распространяется: (стр. 4)","option_a":"При прямом контакте с кровью или открытыми ранами инфицированного человека.","option_b":"При контакте с кровью в результате уколов иглами или другими острыми инструментами, использованными на инфицированном человеке.","option_c":"Через пищу, воду, совместное использование посуды, грудное вскармливание, объятия, поцелуи, рукопожатия, кашель или чихание.","option_d":"При совместном использовании таких предметов, как зубные щетки, бритвы, или медицинского оборудования, например глюкометра, с инфицированным человеком."},"checker":{"verdict":"check","issue_type":"source_error","explanation":"The English stem says “hepatitis” generally, but the keyed option claims it is not spread through food or water, which is false for hepatitis A and E. The Russian retains this ambiguity, so the intended hepatitis type must be specified before the key can be considered valid."},"source_issue":true},{"uid":"OSHA:q16","id":"q16","dataset":"OSHA","correct_option":"b","en":{"stem":"Expanded Isolation Precautions include all of the following EXCEPT: (page 6)","option_a":"Contact precautions","option_b":"Visual and Auditory precautions","option_c":"Droplet precautions","option_d":"Airborne precautions"},"ru":{"stem":"Расширенные изоляционные меры предосторожности включают в себя все следующее, КРОМЕ: (стр. 6)","option_a":"Контактные меры предосторожности","option_b":"Зрительные и слуховые меры предосторожности","option_c":"Капельные меры предосторожности","option_d":"Воздушно-капельные меры предосторожности"},"checker":{"verdict":"check","issue_type":"other","explanation":"Russian option d literally means “airborne-droplet precautions,” conflating airborne precautions with option c’s “droplet precautions” instead of preserving a distinct airborne category. The keyed exception remains option b, but the translation no longer cleanly tests the three precaution types."},"review":{"field":"option_d","highlight":"Воздушно-капельные меры предосторожности","why":"Варианты «капельные» и «воздушно-капельные» сближаются. В оригинале droplet и airborne — разные категории.","suggested_fix":"Воздушные меры предосторожности","label":"Искажение вариантов","borderline":false,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item preserves the EXCEPT polarity, all four options, and the keyed answer without changing the tested distinction or introducing a giveaway.","model_rationale":"Replaces «Воздушно-капельные меры предосторожности» (“airborne-droplet precautions”) with «Воздушные меры предосторожности» (“airborne precautions”), preserving airborne precautions as a category distinct from the droplet precautions in option c."}},{"uid":"Cybersecurity:q019","id":"q019","dataset":"Cybersecurity","correct_option":"b","en":{"stem":"What is a Denial-of-Service (DoS) attack?","option_a":"Stealing sensitive data","option_b":"Making a service unavailable to users","option_c":"Installing ransomware","option_d":"Creating a phishing page","feedback":"DoS attacks overwhelm systems or networks to disrupt legitimate access, often using excessive traffic."},"ru":{"stem":"Что такое DoS-атака («отказ в обслуживании»)?","option_a":"Кража конфиденциальных данных","option_b":"Отказ в предоставлении услуги пользователям","option_c":"Установка программы-вымогателя","option_d":"Создание фишинговой страницы","feedback":"DoS-атаки перегружают системы или сети, чтобы нарушить легитимный доступ, часто с использованием чрезмерного трафика."},"checker":{"verdict":"check","issue_type":"word_repeat_giveaway","explanation":"The Russian stem expands DoS as “отказ в обслуживании” (“denial of service”), and the keyed option repeats “Отказ” in “Отказ в предоставлении услуги пользователям” (“denial/refusal of service to users”). This near-verbatim echo, stronger than in the English keyed option, can reveal the answer without the tested knowledge."},"review":{"field":"option_b","highlight":"Отказ в предоставлении услуги пользователям","why":"Kimi указала на повтор идеи «отказа» из формулировки. Редакторский вариант убирает повтор, сохраняя смысл ответа.","suggested_fix":"Нарушение доступности сервиса для пользователей","label":"Подсказка в варианте","borderline":false,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item accurately preserves the stem, all options, the keyed answer, and the feedback, with no material change in answer validity or difficulty.","model_rationale":"Replaces «Отказ в предоставлении услуги пользователям» (“refusal to provide the service to users”) with «Нарушение доступности сервиса для пользователей» (“disrupting the availability of the service to users”). This preserves the correct answer’s meaning while removing the repeated «отказ» cue from the question stem."}},{"uid":"Cybersecurity:q042","id":"q042","dataset":"Cybersecurity","correct_option":"b","en":{"stem":"What does the term “patch” refer to in cybersecurity?","option_a":"A type of malware","option_b":"A software update that fixes vulnerabilities or bugs","option_c":"A network protocol","option_d":"A firewall rule","feedback":"Patches are updates released by software vendors to correct security flaws or improve functionality."},"ru":{"stem":"Что означает термин «патч» (исправление) в кибербезопасности?","option_a":"Тип вредоносного ПО","option_b":"Обновление ПО, исправляющее уязвимости или ошибки","option_c":"Сетевой протокол","option_d":"Правило брандмауэра","feedback":"Патчи — это обновления, выпускаемые разработчиками ПО для устранения уязвимостей безопасности или улучшения функциональности."},"checker":{"verdict":"check","issue_type":"word_repeat_giveaway","explanation":"The Russian stem adds “(исправление)” (“fix/correction”), and the keyed option repeats that root in “исправляющее” (“fixing”). This new lexical echo can point Russian speakers to option b without the cybersecurity knowledge being tested."},"review":{"field":"stem","highlight":"(исправление)","why":"Добавленное пояснение «исправление» перекликается с правильным вариантом «исправляющее».","suggested_fix":"Что означает термин «патч» в кибербезопасности?","label":"Подсказка в вопросе","borderline":false,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item accurately preserves the stem, all options, the keyed answer, and the feedback, with no change in answer validity or difficulty.","model_rationale":"Removed the added gloss «(исправление)» (“fix/correction”), which echoed «исправляющее» (“fixing”) in the keyed option and could reveal the answer. The revised stem simply asks what the term “patch” means in cybersecurity, matching the English source."}},{"uid":"Cybersecurity:q065","id":"q065","dataset":"Cybersecurity","correct_option":"b","en":{"stem":"What is the purpose of threat intelligence?","option_a":"To slow down networks","option_b":"To collect, analyze, and share information about potential threats","option_c":"To encrypt all emails","option_d":"To install antivirus","feedback":"Threat intelligence helps organizations proactively identify and mitigate cyber threats."},"ru":{"stem":"Какова цель сбора и анализа данных об угрозах (threat intelligence)?","option_a":"Для замедления работы сетей","option_b":"Сбор, анализ и обмен информацией о потенциальных угрозах","option_c":"Шифрование всех электронных писем","option_d":"Установить антивирус","feedback":"Анализ угроз (threat intelligence) помогает организациям заблаговременно выявлять и нейтрализовать киберугрозы."},"checker":{"verdict":"check","issue_type":"word_repeat_giveaway","explanation":"The Russian stem expands threat intelligence as “сбора и анализа данных об угрозах” (“collecting and analyzing data about threats”), while the keyed option repeats “Сбор, анализ...” (“collection, analysis...”). This new lexical overlap effectively gives away the answer, unlike the English stem."},"review":{"field":"stem","highlight":"сбора и анализа данных об угрозах","why":"Формулировка раскрывает две из трёх частей ответа: сбор и анализ.","suggested_fix":"Какова цель разведки угроз (threat intelligence)?","label":"Подсказка в вопросе","borderline":false,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item preserves the question, all options, the sole correct answer, and the feedback without any material change in meaning or difficulty.","model_rationale":"The revised stem means “What is the purpose of threat intelligence?” It removes “сбора и анализа” (“collection and analysis”), which duplicated the keyed option’s wording and created a translation-specific answer cue."}},{"uid":"Cybersecurity:q091","id":"q091","dataset":"Cybersecurity","correct_option":"b","en":{"stem":"Which security measure helps prevent data exfiltration over the network?","option_a":"Firewall","option_b":"Data Loss Prevention (DLP)","option_c":"Antivirus software","option_d":"Password complexity","feedback":"DLP systems monitor and block unauthorized transfer of sensitive information."},"ru":{"stem":"Какая мера безопасности помогает предотвратить эксфильтрацию (утечку) данных по сети?","option_a":"Межсетевой экран (файрвол)","option_b":"Предотвращение утечек данных (DLP)","option_c":"Антивирусное программное обеспечение","option_d":"Сложность пароля","feedback":"Системы DLP отслеживают и блокируют несанкционированную передачу конфиденциальной информации."},"checker":{"verdict":"check","issue_type":"word_repeat_giveaway","explanation":"The Russian stem adds “утечку” (“leakage”), while the keyed option is “Предотвращение утечек данных” (“Prevention of data leaks”). This direct lexical echo, absent from the English wording, lets students identify the answer by matching words rather than knowing what DLP does."},"review":{"field":"stem","highlight":"(утечку)","why":"«Утечку» перекликается с названием DLP в правильном варианте, но это также полезное пояснение термина. Пограничный случай: решение за редактором.","suggested_fix":"Какая мера безопасности помогает предотвратить эксфильтрацию данных по сети?","label":"Пограничный случай","borderline":true,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item accurately preserves the stem, all options, the keyed DLP answer, and the feedback. DLP remains the best answer, with no translation-induced ambiguity or giveaway.","model_rationale":"Removed the parenthetical “утечку” (“leakage”), which directly echoed “Предотвращение утечек данных” (“Data Loss Prevention”) in the keyed option. The revised stem means “Which security measure helps prevent data exfiltration over the network?” and preserves the source content without the translation-specific answer cue."}}]};</script>
+<p id="workspaceMessage" role="status"></p><button id="workspaceClose" type="button">Close</button></dialog><dialog id="liveDialog" aria-labelledby="liveTitle" aria-describedby="liveSharing"><h2 id="liveTitle">Live assessment check</h2><p class="live-id"><span>Selected question</span><b id="liveItem"></b></p><p id="liveSharing">A provided key needs one request. Without a key, the selected model sees only the original first. If it can propose a clear answer, it checks both versions in a second request. The proposal is provisional. No files or other questions are sent.</p><form id="liveForm"><fieldset id="liveModels" aria-describedby="liveGate"><legend>Model</legend><div id="liveModel" class="provider-list"></div></fieldset><label id="livePaid" hidden><input id="liveConsent" type="checkbox"> I approve paid DeepSeek use for this question, up to two requests. Each request may incur a charge.</label><p id="liveGate" aria-live="polite"></p><p id="liveStatus" role="status"></p><div class="actions"><button id="liveClose" type="button">Close</button><button id="liveRun" class="primary" type="submit">Run Live Check</button></div></form></dialog><footer class="footer"><span id="notice" role="status"></span></footer><span id="localStatus" role="status"></span><script id="data">const SAMPLE={"meta":{},"rows":[{"uid":"OSHA:q01","id":"q01","dataset":"OSHA","correct_option":"a","en":{"stem":"The Occupational Safety and Health Administration is: (page 2)","option_a":"An agency of the US government under the Department of Labor who has the responsibility of ensuring safety at work and a healthful work environment. It is known by the acronym OSHA.","option_b":"The principal federal agency for health research in the United States. It is known by the acronym NIH.","option_c":"The US agency charged with tracking and investigating public health trends. It is known by the acronym CDC.","option_d":"Responsible for protecting the public health by ensuring the safety of our nation's food supply, cosmetics, and products that emit radiation. It is known by the acronym FDA."},"ru":{"stem":"Управление по охране труда и производственной санитарии (OSHA) — это: (стр. 2)","option_a":"Агентство правительства США при Министерстве труда, отвечающее за обеспечение безопасности труда и здоровых условий на рабочем месте. Известно под акронимом OSHA.","option_b":"Основное федеральное агентство по медицинским исследованиям в США. Известно под акронимом NIH.","option_c":"Агентство США, ответственное за отслеживание и исследование тенденций в сфере общественного здравоохранения. Известно под акронимом CDC.","option_d":"Отвечает за охрану здоровья населения путем обеспечения безопасности продуктов питания, косметики и приборов, излучающих радиацию. Известно под акронимом FDA."},"checker":{"verdict":"check","issue_type":"word_repeat_giveaway","explanation":"The Russian stem adds “(OSHA)” after the translated agency name, and only the keyed option repeats “Known by the acronym OSHA.” Test-takers can therefore answer by matching the acronym rather than knowing OSHA’s role, a cue not present in the English stem."},"review":{"field":"stem","highlight":"(OSHA)","why":"Аббревиатура OSHA появилась в вопросе и повторяется в правильном ответе.","suggested_fix":"Управление по охране труда и производственной санитарии — это: (стр. 2)","label":"Подсказка в вопросе","borderline":false,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item preserves the stem, all four options, and the single correct answer: OSHA is the workplace-safety agency under the U.S. Department of Labor. The translation differences are natural paraphrases and do not affect answer validity or difficulty.","model_rationale":"Removed “(OSHA)” from the Russian stem so test-takers cannot identify the keyed option merely by matching the repeated acronym. The revised stem means “The Occupational Safety and Health Administration is: (page 2),” preserving the source content."}},{"uid":"OSHA:q06","id":"q06","dataset":"OSHA","correct_option":"c","en":{"stem":"Hepatitis is NOT spread: (page 4)","option_a":"By direct contact with blood or open sores of an infected person.","option_b":"By exposure to blood from needlesticks or other sharp instruments of an infected person.","option_c":"Through food, water, sharing eating utensils, breastfeeding, hugging, kissing, hand holding, coughing, or sneezing.","option_d":"By sharing such items as toothbrushes, razors, or medical equipment, such as a glucose monitor with an infected person."},"ru":{"stem":"Гепатит НЕ распространяется: (стр. 4)","option_a":"При прямом контакте с кровью или открытыми ранами инфицированного человека.","option_b":"При контакте с кровью в результате уколов иглами или другими острыми инструментами, использованными на инфицированном человеке.","option_c":"Через пищу, воду, совместное использование посуды, грудное вскармливание, объятия, поцелуи, рукопожатия, кашель или чихание.","option_d":"При совместном использовании таких предметов, как зубные щетки, бритвы, или медицинского оборудования, например глюкометра, с инфицированным человеком."},"checker":{"verdict":"check","issue_type":"source_error","explanation":"The English stem says “hepatitis” generally, but the keyed option claims it is not spread through food or water, which is false for hepatitis A and E. The Russian retains this ambiguity, so the intended hepatitis type must be specified before the key can be considered valid."},"source_issue":true},{"uid":"OSHA:q16","id":"q16","dataset":"OSHA","correct_option":"b","en":{"stem":"Expanded Isolation Precautions include all of the following EXCEPT: (page 6)","option_a":"Contact precautions","option_b":"Visual and Auditory precautions","option_c":"Droplet precautions","option_d":"Airborne precautions"},"ru":{"stem":"Расширенные изоляционные меры предосторожности включают в себя все следующее, КРОМЕ: (стр. 6)","option_a":"Контактные меры предосторожности","option_b":"Зрительные и слуховые меры предосторожности","option_c":"Капельные меры предосторожности","option_d":"Воздушно-капельные меры предосторожности"},"checker":{"verdict":"check","issue_type":"other","explanation":"Russian option d literally means “airborne-droplet precautions,” conflating airborne precautions with option c’s “droplet precautions” instead of preserving a distinct airborne category. The keyed exception remains option b, but the translation no longer cleanly tests the three precaution types."},"review":{"field":"option_d","highlight":"Воздушно-капельные меры предосторожности","why":"Варианты «капельные» и «воздушно-капельные» сближаются. В оригинале droplet и airborne — разные категории.","suggested_fix":"Воздушные меры предосторожности","label":"Искажение вариантов","borderline":false,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item preserves the EXCEPT polarity, all four options, and the keyed answer without changing the tested distinction or introducing a giveaway.","model_rationale":"Replaces «Воздушно-капельные меры предосторожности» (“airborne-droplet precautions”) with «Воздушные меры предосторожности» (“airborne precautions”), preserving airborne precautions as a category distinct from the droplet precautions in option c."}},{"uid":"Cybersecurity:q019","id":"q019","dataset":"Cybersecurity","correct_option":"b","en":{"stem":"What is a Denial-of-Service (DoS) attack?","option_a":"Stealing sensitive data","option_b":"Making a service unavailable to users","option_c":"Installing ransomware","option_d":"Creating a phishing page","feedback":"DoS attacks overwhelm systems or networks to disrupt legitimate access, often using excessive traffic."},"ru":{"stem":"Что такое DoS-атака («отказ в обслуживании»)?","option_a":"Кража конфиденциальных данных","option_b":"Отказ в предоставлении услуги пользователям","option_c":"Установка программы-вымогателя","option_d":"Создание фишинговой страницы","feedback":"DoS-атаки перегружают системы или сети, чтобы нарушить легитимный доступ, часто с использованием чрезмерного трафика."},"checker":{"verdict":"check","issue_type":"word_repeat_giveaway","explanation":"The Russian stem expands DoS as “отказ в обслуживании” (“denial of service”), and the keyed option repeats “Отказ” in “Отказ в предоставлении услуги пользователям” (“denial/refusal of service to users”). This near-verbatim echo, stronger than in the English keyed option, can reveal the answer without the tested knowledge."},"review":{"field":"option_b","highlight":"Отказ в предоставлении услуги пользователям","why":"Kimi указала на повтор идеи «отказа» из формулировки. Редакторский вариант убирает повтор, сохраняя смысл ответа.","suggested_fix":"Нарушение доступности сервиса для пользователей","label":"Подсказка в варианте","borderline":false,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item accurately preserves the stem, all options, the keyed answer, and the feedback, with no material change in answer validity or difficulty.","model_rationale":"Replaces «Отказ в предоставлении услуги пользователям» (“refusal to provide the service to users”) with «Нарушение доступности сервиса для пользователей» (“disrupting the availability of the service to users”). This preserves the correct answer’s meaning while removing the repeated «отказ» cue from the question stem."}},{"uid":"Cybersecurity:q042","id":"q042","dataset":"Cybersecurity","correct_option":"b","en":{"stem":"What does the term “patch” refer to in cybersecurity?","option_a":"A type of malware","option_b":"A software update that fixes vulnerabilities or bugs","option_c":"A network protocol","option_d":"A firewall rule","feedback":"Patches are updates released by software vendors to correct security flaws or improve functionality."},"ru":{"stem":"Что означает термин «патч» (исправление) в кибербезопасности?","option_a":"Тип вредоносного ПО","option_b":"Обновление ПО, исправляющее уязвимости или ошибки","option_c":"Сетевой протокол","option_d":"Правило брандмауэра","feedback":"Патчи — это обновления, выпускаемые разработчиками ПО для устранения уязвимостей безопасности или улучшения функциональности."},"checker":{"verdict":"check","issue_type":"word_repeat_giveaway","explanation":"The Russian stem adds “(исправление)” (“fix/correction”), and the keyed option repeats that root in “исправляющее” (“fixing”). This new lexical echo can point Russian speakers to option b without the cybersecurity knowledge being tested."},"review":{"field":"stem","highlight":"(исправление)","why":"Добавленное пояснение «исправление» перекликается с правильным вариантом «исправляющее».","suggested_fix":"Что означает термин «патч» в кибербезопасности?","label":"Подсказка в вопросе","borderline":false,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item accurately preserves the stem, all options, the keyed answer, and the feedback, with no change in answer validity or difficulty.","model_rationale":"Removed the added gloss «(исправление)» (“fix/correction”), which echoed «исправляющее» (“fixing”) in the keyed option and could reveal the answer. The revised stem simply asks what the term “patch” means in cybersecurity, matching the English source."}},{"uid":"Cybersecurity:q065","id":"q065","dataset":"Cybersecurity","correct_option":"b","en":{"stem":"What is the purpose of threat intelligence?","option_a":"To slow down networks","option_b":"To collect, analyze, and share information about potential threats","option_c":"To encrypt all emails","option_d":"To install antivirus","feedback":"Threat intelligence helps organizations proactively identify and mitigate cyber threats."},"ru":{"stem":"Какова цель сбора и анализа данных об угрозах (threat intelligence)?","option_a":"Для замедления работы сетей","option_b":"Сбор, анализ и обмен информацией о потенциальных угрозах","option_c":"Шифрование всех электронных писем","option_d":"Установить антивирус","feedback":"Анализ угроз (threat intelligence) помогает организациям заблаговременно выявлять и нейтрализовать киберугрозы."},"checker":{"verdict":"check","issue_type":"word_repeat_giveaway","explanation":"The Russian stem expands threat intelligence as “сбора и анализа данных об угрозах” (“collecting and analyzing data about threats”), while the keyed option repeats “Сбор, анализ...” (“collection, analysis...”). This new lexical overlap effectively gives away the answer, unlike the English stem."},"review":{"field":"stem","highlight":"сбора и анализа данных об угрозах","why":"Формулировка раскрывает две из трёх частей ответа: сбор и анализ.","suggested_fix":"Какова цель разведки угроз (threat intelligence)?","label":"Подсказка в вопросе","borderline":false,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item preserves the question, all options, the sole correct answer, and the feedback without any material change in meaning or difficulty.","model_rationale":"The revised stem means “What is the purpose of threat intelligence?” It removes “сбора и анализа” (“collection and analysis”), which duplicated the keyed option’s wording and created a translation-specific answer cue."}},{"uid":"Cybersecurity:q091","id":"q091","dataset":"Cybersecurity","correct_option":"b","en":{"stem":"Which security measure helps prevent data exfiltration over the network?","option_a":"Firewall","option_b":"Data Loss Prevention (DLP)","option_c":"Antivirus software","option_d":"Password complexity","feedback":"DLP systems monitor and block unauthorized transfer of sensitive information."},"ru":{"stem":"Какая мера безопасности помогает предотвратить эксфильтрацию (утечку) данных по сети?","option_a":"Межсетевой экран (файрвол)","option_b":"Предотвращение утечек данных (DLP)","option_c":"Антивирусное программное обеспечение","option_d":"Сложность пароля","feedback":"Системы DLP отслеживают и блокируют несанкционированную передачу конфиденциальной информации."},"checker":{"verdict":"check","issue_type":"word_repeat_giveaway","explanation":"The Russian stem adds “утечку” (“leakage”), while the keyed option is “Предотвращение утечек данных” (“Prevention of data leaks”). This direct lexical echo, absent from the English wording, lets students identify the answer by matching words rather than knowing what DLP does."},"review":{"field":"stem","highlight":"(утечку)","why":"«Утечку» перекликается с названием DLP в правильном варианте, но это также полезное пояснение термина. Пограничный случай: решение за редактором.","suggested_fix":"Какая мера безопасности помогает предотвратить эксфильтрацию данных по сети?","label":"Пограничный случай","borderline":true,"provenance":"Рекомендация Kimi","recheck_verdict":"ok","recheck_explanation":"The Russian item accurately preserves the stem, all options, the keyed DLP answer, and the feedback. DLP remains the best answer, with no translation-induced ambiguity or giveaway.","model_rationale":"Removed the parenthetical “утечку” (“leakage”), which directly echoed “Предотвращение утечек данных” (“Data Loss Prevention”) in the keyed option. The revised stem means “Which security measure helps prevent data exfiltration over the network?” and preserves the source content without the translation-specific answer cue."}}]};</script>
 <script id="import">
 const QuizImport=(()=>{
 const MAX_FILE=4*1024*1024,MAX_PART=4*1024*1024,MAX_TOTAL=8*1024*1024,MAX_ROWS=100,MAX_TEXT=4000;
@@ -270,7 +347,7 @@ function xml(s){
  req(!d.getElementsByTagName('parsererror').length,'Invalid workbook XML');return d;
 }
 const text=e=>e?many(e,'t').map(t=>t.textContent).join(''):'';
-async function workbook(buffer){
+async function workbook(buffer,width=7){
  const z=await unpack(buffer),files=[...z.keys()].filter(k=>/^xl\/worksheets\/sheet\d/.test(k));
  req(z.has('[Content_Types].xml')&&z.has('xl/workbook.xml')&&z.has('xl/_rels/workbook.xml.rels')&&files.length===1,'Expected one-sheet XLSX');
  for(const [n,t] of z)if(n.endsWith('.rels')){const r=xml(t);req(![...r.getElementsByTagNameNS('*','Relationship')].some(a=>a.getAttribute('TargetMode')?.toLowerCase()==='external'||/^[a-z]+:|^\/\/|\\|(?:^|\/)\.\.(?:\/|$)/i.test(a.getAttribute('Target')||'')),'External or unsafe workbook relationships are unsupported')}
@@ -284,12 +361,12 @@ async function workbook(buffer){
  const blocks=many(sheet,'sheetData');req(blocks.length===1,'Missing worksheet cells');const result=[];let previous=0;
  for(const row of direct(blocks[0],'row')){
   const r=Number(row.getAttribute('r'));req(Number.isInteger(r)&&r>previous&&r<=10000,'Invalid or out-of-order cell row');previous=r;
-  const out=Array(7).fill(null), seen=new Set();
+  const out=Array(width).fill(null), seen=new Set();
   for(const c of direct(row,'c')){
    const values=direct(c,'v'), inline=direct(c,'is'),t=c.getAttribute('t');
    const a=/^([A-Z]+)(\d+)$/.exec(c.getAttribute('r'));req(a&&Number(a[2])===r&&!seen.has(a[1]),'Duplicate or malformed cell reference');seen.add(a[1]);
    if(!values.length&&!inline.length)continue;
-   req(/^[A-G]$/.test(a[1]),'Populated cell outside columns A–G');const i=a[1].charCodeAt(0)-65;
+   req(/^[A-H]$/.test(a[1])&&a[1].charCodeAt(0)-65<width,'Populated cell outside supported quiz columns');const i=a[1].charCodeAt(0)-65;
    if(t==='inlineStr'&&inline.length===1&&!values.length)out[i]=text(inline[0]);
    else if(t==='s'&&values.length===1&&!inline.length){const k=values[0].textContent;req(/^\d+$/.test(k)&&Number(k)<shared.length,'Invalid shared-string ID');out[i]=shared[Number(k)]}
    else if(t==='str'&&values.length===1&&!inline.length)out[i]=values[0].textContent;
@@ -310,27 +387,38 @@ function parseKey(s){
  for(const r of j.questions){req(r&&allowedID(r.id)&&typeof r.correct_option==='string'&&/^[a-d]$/i.test(r.correct_option)&&!out.has(r.id),'Missing, duplicate or invalid answer-key ID or letter');out.set(r.id,r.correct_option.toLowerCase())}
  return out;
 }
-function assemble(en,ru,key){
- const a=en[0],b=ru[0], has=Boolean(a[6]);
- req(sourceHeader.slice(0,has?7:6).every((h,i)=>a[i]===h),'English header must be id, question, option_a, option_b, option_c, option_d [, feedback].');
- req(b[0]==='id'&&b.slice(1,has?7:6).every(v=>typeof v==='string'&&v.trim())&&(has||!b[6]),'Translated header must retain id in column A and the same number/order of columns. Translated captions are allowed.');
- req(en.length===ru.length&&en.length===key.size+1,'Source, target and key must contain the same number of IDs.');
+function assemble(en,ru,key=null){
+ const a=en[0],b=ru[0];
+ req(sourceHeader.slice(0,6).every((h,i)=>a[i]===h),'English header must be id, question, option_a, option_b, option_c, option_d [, feedback or correct_option].');
+ const tail=a.slice(6).map(x=>x===''?null:x);
+ req(tail.every(x=>x===null||x==='feedback'||x==='correct_option')&&new Set(tail.filter(Boolean)).size===tail.filter(Boolean).length&&!(tail[0]===null&&tail[1]),'Extra source columns must be feedback and/or correct_option, with no gaps or duplicates.');
+ const feedbackCol=tail.indexOf('feedback')<0?-1:6+tail.indexOf('feedback');
+ const answerCol=tail.indexOf('correct_option')<0?-1:6+tail.indexOf('correct_option');
+ const has=feedbackCol>=0;
+ req(b[0]==='id'&&b.slice(1,has?7:6).every(v=>typeof v==='string'&&v.trim())&&(has||!b[6]),'Translated header must retain id and the same quiz columns (do not add a correct_option column to the translation).');
+ req(en.length===ru.length&&(!key||en.length===key.size+1),'Source, target and supplied key must contain the same number of IDs.');
  const used=new Set();
  return en.slice(1).map((e,i)=>{
-  const r=ru[i+1],id=e[0],correct=key.get(id);
-  req(allowedID(id)&&r[0]===id&&!used.has(id)&&correct,'ID mismatch, ordering mismatch, unknown key or duplicate at data row '+(i+2));used.add(id);
+  const r=ru[i+1],id=e[0],keyLetter=key?.get(id)??null;
+  req(allowedID(id)&&r[0]===id&&!used.has(id)&&(!key||keyLetter),'ID mismatch, ordering mismatch, unknown key or duplicate at data row '+(i+2));used.add(id);
   const cont=x=>typeof x==='string'&&Boolean(x.trim()), count=cont(e[4])||cont(e[5])?4:2;
-  req([e,r].every(row=>cont(row[1])&&row.slice(2,2+count).every(cont)&&row.slice(2+count,6).every(x=>!cont(x))&&(has||!cont(row[6]))),'Invalid stem, option structure or unexpected feedback at '+id);
-  req('abcd'.slice(0,count).includes(correct),'Keyed option is missing at '+id);
-  const from=row=>Object.fromEntries(keys.map((k,j)=>[k,row[j+1]??null]));
-  return {id,uid:'Uploaded:'+id,dataset:'Uploaded',correct_option:correct,en:from(e),ru:from(r),checker:null};
+  req([e,r].every(row=>cont(row[1])&&row.slice(2,2+count).every(cont)&&row.slice(2+count,6).every(x=>!cont(x))),'Invalid stem or option structure at '+id);
+  req(e.slice(6).every((x,j)=>!cont(x)||j+6===feedbackCol||j+6===answerCol)&&(!cont(r[6])||has),'Unexpected metadata or feedback at '+id);
+  const raw=answerCol>=0?e[answerCol]?.trim().toLowerCase():null;
+  const sourceLetter=raw&&!['unknown','not specified','—'].includes(raw)?raw:null;
+  req(!sourceLetter||/^[a-d]$/.test(sourceLetter)&&'abcd'.slice(0,count).includes(sourceLetter),'Original correct_option must be A–D and match a present option at '+id);
+  req(!keyLetter||'abcd'.slice(0,count).includes(keyLetter),'Keyed option is missing at '+id);
+  req(!keyLetter||!sourceLetter||keyLetter===sourceLetter,'Answer key conflict at '+id+': original specifies '+sourceLetter?.toUpperCase()+' but the JSON specifies '+keyLetter?.toUpperCase()+'.');
+  const from=(row,f)=>Object.fromEntries(keys.map((k,j)=>[k,j===5?row[f]??null:row[j+1]??null]));
+  return {id,uid:'Uploaded:'+id,dataset:'Uploaded',correct_option:keyLetter??sourceLetter,
+          answer_provenance:keyLetter?'key':sourceLetter?'source':'not_specified',en:from(e,feedbackCol),ru:from(r,has?6:-1),checker:null};
  });
 }
-async function importFiles(en,ru,key){
- for(const f of [en,ru,key])req(f&&f.size>0&&f.size<=MAX_FILE,'Select all three files, each up to 4 MiB.');
- req(/\.xlsx$/i.test(en.name)&&/\.xlsx$/i.test(ru.name)&&/\.json$/i.test(key.name),'Choose two .xlsx files and one .json answer key.');
- const [a,b,c]=await Promise.all([en.arrayBuffer(),ru.arrayBuffer(),key.text()]);
- return assemble(await workbook(a),await workbook(b),parseKey(c));
+async function importFiles(en,ru,key=null){
+ for(const f of [en,ru,...(key?[key]:[])])req(f&&f.size>0&&f.size<=MAX_FILE,'Select both XLSX files; each input must be up to 4 MiB.');
+ req(/\.xlsx$/i.test(en.name)&&/\.xlsx$/i.test(ru.name)&&(!key||/\.json$/i.test(key.name)),'Choose two .xlsx files and, optionally, one .json answer key.');
+ const [a,b,c]=await Promise.all([en.arrayBuffer(),ru.arrayBuffer(),key?.text()]);
+ return assemble(await workbook(a,8),await workbook(b,7),key?parseKey(c):null);
 }
 return {importFiles,assemble,parseKey,workbook};
 })();
@@ -468,7 +556,15 @@ let DATA=SAMPLE, isUpload=false;
 const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const fields=['stem','option_a','option_b','option_c','option_d','feedback'];
-const state=Object.create(null);
+const state=Object.create(null), reviewedAnswers=Object.create(null);
+const uploadAnswerLabels={not_specified:'Not specified',source:'From source',key:'From key',reviewer:'Confirmed by reviewer'};
+function effectiveAnswer(r){
+ if(!r)return {correct_option:null,answer_provenance:'not_specified'};
+ if(r.checker===null&&reviewedAnswers[r.uid])return {correct_option:reviewedAnswers[r.uid],answer_provenance:'reviewer'};
+ return {correct_option:r.correct_option??null,answer_provenance:r.answer_provenance??(r.correct_option?'key':'not_specified')};
+}
+function alignedOptions(r){return ['a','b','c','d'].filter(l=>[r.en['option_'+l],r.ru['option_'+l]].every(x=>typeof x==='string'&&x.trim()));}
+
 let filter='issues', choice=DATA.rows.find(r=>r.review)?.uid, view='review';
 const textOf=(row,lang)=>row[lang][row.review?.field??'stem'];
 const approvedFields=/^(stem|option_[a-d]|feedback)$/;
@@ -481,7 +577,7 @@ function exportQuiz(data,s){
    for(const [field,c] of changes)if(!r.source_issue&&approvedFields.test(field)&&(r.checker===null||field===r.review?.field)&&typeof ru[field]==='string'&&c?.status==='accepted'&&typeof c.text==='string'&&c.text.trim()&&c.text.length<=4000&&c.text!==ru[field]){
       approved_edits.push({dataset:r.dataset,id:r.id,field,before:ru[field],after:c.text});ru[field]=c.text;
    }
-   return {id:r.id,dataset:r.dataset,correct_option:r.correct_option,en:{...r.en},ru};
+   return {id:r.id,dataset:r.dataset,...(r.checker===null?effectiveAnswer(r):{correct_option:r.correct_option}),en:{...r.en},ru};
  });
  return {rows,approved_edits};
 }
@@ -498,15 +594,15 @@ function label(r){
  return r.checker===null?'Not checked':s==='accepted'?'Accepted':s==='rejected'?'Rejected':r.source_issue?'Source issue':r.review?(r.review.borderline?'Borderline':'Needs review'):'No checker flags';
 }
 function compare(r){
- const body=node('div',null,'compare');
+ const body=node('div',null,'compare'), answer=effectiveAnswer(r).correct_option;
  for(const lang of ['en','ru']){
    const col=node('section');col.append(node('b',lang==='en'?'English original':'Smartcat Russian translation'));
    for(const f of fields){
     const t=r[lang][f];if(t==null)continue;
     const key=f.startsWith('option_')?f.slice(-1):null;
-    const p=node('p',null,key===r.correct_option?'correct':null),x=node('span');
+    const p=node('p',null,(key!==null&&key===answer)?'correct':null),x=node('span');
     mark(x,t,lang==='ru'&&f===r.review?.field?r.review.highlight:'');
-    p.append(key?key.toUpperCase()+(key===r.correct_option?' ✓  ':'. '):f==='feedback'?'Feedback: ':'',x);col.append(p);
+    p.append(key?key.toUpperCase()+((key!==null&&key===answer)?' ✓  ':'. '):f==='feedback'?'Feedback: ':'',x);col.append(p);
    }
    body.append(col);
  }
@@ -532,12 +628,29 @@ function selectionTarget(r,f){
  const s=state[r.uid], e=r.checker===null?s?.fields?.[f]:r.review?.field===f?s:null;
  return e?.status==='accepted'?e.text:r.ru[f];
 }
+function answerEditor(r){
+ const box=node('section',null,'answer-editor'), title=node('b','Correct answer'), status=node('span',null,'answer-status');
+ status.setAttribute('role','status');
+ const buttons=node('div',null,'answer-actions'), choice=node('select'), confirmAnswer=node('button','Confirm answer'), reset=node('button','Reset answer');
+ choice.setAttribute('aria-label','Correct answer option');
+ const empty=node('option','Choose an option');empty.value='';choice.append(empty);
+ for(const l of alignedOptions(r)){const o=node('option',l.toUpperCase());o.value=l;choice.append(o);}
+ const hint=node('small','Live check can propose a provisional answer if no key is set. A proposal does not change your stored answer.','muted');
+ const current=effectiveAnswer(r);
+ status.textContent=(current.correct_option?current.correct_option.toUpperCase()+' · ':'')+uploadAnswerLabels[current.answer_provenance];
+ choice.value=current.correct_option??'';
+ confirmAnswer.disabled=!current.correct_option||current.answer_provenance==='reviewer';choice.onchange=()=>{confirmAnswer.disabled=!alignedOptions(r).includes(choice.value)||reviewedAnswers[r.uid]===choice.value};
+ confirmAnswer.onclick=()=>{if(!alignedOptions(r).includes(choice.value))return;reviewedAnswers[r.uid]=choice.value;liveResults.delete(r.uid);renderDetail();};
+ reset.disabled=!reviewedAnswers[r.uid];reset.onclick=()=>{delete reviewedAnswers[r.uid];liveResults.delete(r.uid);renderDetail();};
+ buttons.append(choice,confirmAnswer,reset);
+ box.append(title,status,buttons,hint);return box;
+}
 function uploadDetail(r,a,b){
- a.append(node('p','No automated verdict. Original source and target are unchanged.'),compare(r));
- const co=node('div',null,'editcontrols'), field=node('select'), run=node('button','Run check');
- field.setAttribute('aria-label','Target field to edit');run.disabled=true;run.title='No checker provider configured. Manual review is available.';
+ a.append(node('p','No automated verdict. Original source and target are unchanged.'),answerEditor(r),compare(r));
+ const co=node('div',null,'editcontrols'), field=node('select');
+ field.setAttribute('aria-label','Target field to edit');
  for(const f of fields)if(typeof r.ru[f]==='string'&&r.ru[f].trim()){const o=node('option',f);o.value=f;field.append(o)}
- co.append(field,run,node('span','Checker not configured','muted'));
+ co.append(field,node('span','Manual translation edit','muted'));
  const ta=node('textarea'), yes=node('button','Accept edit','primary'), clear=node('button','Reset field'), note=node('span',null,'muted');
  ta.maxLength=4000;ta.setAttribute('aria-label','Manually edit Russian field');
  const edits=state[r.uid]??=( {fields:Object.create(null),selected:'stem'} );
@@ -596,25 +709,98 @@ function render(){
  renderRows();renderDetail();update();
 }
 for(const t of ['issues','source','all'])$(t).onclick=()=>{filter=t;view='review';$('filterdrawer').hidden=true;$('addfilters').setAttribute('aria-expanded','false');render();$('segments').scrollTop=0;};
-for(const t of ['review','preview'])$(t).onclick=()=>{view=t;$('detail').hidden=false;$('collapse').textContent='⌄';render();};
+for(const t of ['review','preview'])$(t).onclick=()=>{view=t;setDrawerExpanded(true);render();};
 for(const t of ['search','targetsearch'])$(t).oninput=()=>{render();$('segments').scrollTop=0;};
 $('statefilter').onchange=()=>render();
 $('addfilters').onclick=()=>{const f=$('filterdrawer');f.hidden=!f.hidden;$('addfilters').setAttribute('aria-expanded',String(!f.hidden));};
-$('collapse').onclick=()=>{const p=$('detail');p.hidden=!p.hidden;$('collapse').textContent=p.hidden?'⌃':'⌄';};
-const dialog=$('uploadDialog'), fileInput=id=>$(id).files[0];
-$('openupload').onclick=()=>{if(isUpload&&exportQuiz(DATA,state).approved_edits.length&&!window.confirm('Switching files discards unsaved edits. Continue?'))return;dialog.showModal()};
-$('closeupload').onclick=()=>dialog.close();
-$('uploadForm').onsubmit=async e=>{
- e.preventDefault();const btn=$('loadfiles'),msg=$('uploadMessage');if(btn.disabled)return;btn.disabled=true;msg.textContent='Reading locally…';
- try{
-  const rows=await QuizImport.importFiles(fileInput('uploadEN'),fileInput('uploadRU'),fileInput('uploadKey'));
-  setDataset({rows},true);$('uploadForm').reset();msg.textContent='';dialog.close();
- }catch(e){msg.textContent=e.message||'File could not be read.'}
- finally{btn.disabled=false}
+function drawerBounds(height){
+ const total=Math.max(0,Number.isFinite(height)?Math.round(height):0);
+ const sectionVisible=Math.min(145,Math.round(total*.37)), chrome=46;
+ const max=Math.max(0,total-sectionVisible-chrome), min=Math.min(100,max),initial=Math.min(max,Math.max(min,total<380?160:205));
+ return {min,max,initial};
+}
+function clampDrawer(value,b){return Math.round(Math.min(b.max,Math.max(b.min,Number.isFinite(value)?value:b.initial)));}
+const drawer=$('detail'), grip=$('resizeDetail'), drawerMain=$('drawerMain'), collapse=$('collapse');
+let drawerPreference=null, activeDrag=null;
+function syncDrawer(){
+ if(!drawerMain||!grip)return;
+ const b=drawerBounds(drawerMain.getBoundingClientRect().height),h=clampDrawer(drawerPreference??b.initial,b);
+ drawer.style.height=h+'px';
+ grip.setAttribute('aria-valuemin',String(b.min));grip.setAttribute('aria-valuemax',String(b.max));grip.setAttribute('aria-valuenow',String(h));
+ return {b,h};
+}
+function setDrawerExpanded(show){
+ drawer.hidden=!show;grip.hidden=!show;
+ collapse.textContent=show?'⌄':'⌃';
+ collapse.setAttribute('aria-expanded',String(show));
+ collapse.setAttribute('aria-label',show?'Collapse lower panel':'Expand lower panel');
+ if(show)syncDrawer();
+}
+collapse.onclick=()=>setDrawerExpanded(drawer.hidden);
+if(grip){
+ grip.onkeydown=e=>{
+  const {b,h}=syncDrawer();
+  const step=e.shiftKey?48:16, chosen={ArrowUp:h+step,ArrowDown:h-step,Home:b.min,End:b.max}[e.key];
+  if(chosen===undefined)return;
+  e.preventDefault();
+  drawerPreference=clampDrawer(chosen,b);syncDrawer();
+ };
+ grip.ondblclick=()=>{drawerPreference=null;syncDrawer();};
+ grip.onpointerdown=e=>{
+  if(activeDrag||e.button!==0)return;
+  const {h}=syncDrawer();activeDrag={id:e.pointerId,y:e.clientY,h};
+  e.preventDefault();grip.focus();grip.setPointerCapture(e.pointerId);grip.classList.add('is-dragging');
+ };
+ grip.onpointermove=e=>{
+  if(!activeDrag||e.pointerId!==activeDrag.id)return;
+  const {b}=syncDrawer();drawerPreference=clampDrawer(activeDrag.h+activeDrag.y-e.clientY,b);syncDrawer();
+ };
+ const stop=e=>{if(activeDrag?.id!==e.pointerId)return;activeDrag=null;grip.classList.remove('is-dragging');};
+ grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=stop;
+ window.addEventListener('resize',syncDrawer);
+ if(typeof ResizeObserver==='function'){new ResizeObserver(syncDrawer).observe(drawerMain);}
+ syncDrawer();
+}
+const dialog=$('uploadDialog'), requiredUploadIds=['uploadEN','uploadRU'], uploadIds=[...requiredUploadIds,'uploadKey'];
+const fileInput=id=>$(id)?.files?.[0];
+let uploadBusy=false;
+function syncUploadFields(){
+ if(!$('uploadCount'))return;
+ let n=0;
+ for(const id of uploadIds){
+  const file=fileInput(id), name=$(id+'name');
+  if(requiredUploadIds.includes(id))n+=Number(Boolean(file));
+  name.textContent=file?.name??'';name.hidden=!file;
+  $(id+'choose').textContent=file?'Change':'Choose file';
+  $(id).disabled=uploadBusy;
+ }
+ $('uploadCount').textContent=n+'/2 required files selected';
+ $('keyFileStatus').textContent=fileInput('uploadKey')?'Optional · selected':'Optional';
+ $('loadfiles').disabled=uploadBusy||n!==requiredUploadIds.length;
+ $('closeupload').disabled=uploadBusy;
+}
+for(const id of uploadIds)if($(id))$(id).onchange=()=>{if(!uploadBusy)$('uploadMessage').textContent='';syncUploadFields();};
+$('openupload').onclick=()=>{
+ if(isUpload&&exportQuiz(DATA,state).approved_edits.length&&!window.confirm('Switching files discards unsaved edits. Continue?'))return;
+ $('uploadMessage').textContent='';syncUploadFields();dialog.showModal();
 };
+$('closeupload').onclick=()=>{if(!uploadBusy)dialog.close();};
+dialog.oncancel=e=>{if(uploadBusy)e.preventDefault();};
+$('uploadForm').onsubmit=async e=>{
+ e.preventDefault();if(uploadBusy||requiredUploadIds.some(id=>!fileInput(id)))return;
+ const msg=$('uploadMessage'), selected=uploadIds.map(fileInput);
+ uploadBusy=true;syncUploadFields();msg.textContent='Reading locally…';
+ try{
+  const rows=await QuizImport.importFiles(...selected);
+  setDataset({rows},true);$('uploadForm').reset();msg.textContent='';dialog.close();
+ }catch(e){msg.textContent=e.message||'File could not be read.';}
+ finally{uploadBusy=false;syncUploadFields();}
+};
+syncUploadFields();
 function setDataset(x,upload){
  DATA=x;isUpload=upload;
  for(const k of Object.keys(state))delete state[k];
+ for(const k of Object.keys(reviewedAnswers))delete reviewedAnswers[k];
  $('search').value=$('targetsearch').value=$('statefilter').value='';
  liveResults.clear();filter=upload?'all':'issues';view='review';choice=DATA.rows.find(r=>r.review)?.uid??DATA.rows[0]?.uid;
  $('sample').hidden=!upload;
@@ -683,32 +869,50 @@ window.addEventListener('pagehide',()=>workspace.clear());
 
 const liveDialog=$('liveDialog'),liveStatus=$('liveStatus'),liveResults=new Map();
 const liveSelection=$('liveModel'),liveButton=$('liveRun'),livePaid=$('livePaid');
-let liveConfig=null, liveBusy=false, liveRow=null, liveData=null, liveMenuNonce=0;
+let liveConfig=null, liveBusy=false, liveRow=null, liveData=null, liveMenuNonce=0, chosenLiveModel='auto', livePhase='off';
 const liveMenu=[
- ['auto','Auto (confirmed free routes only)'],
+ ['auto','Auto (select a confirmed free route)'],
  ['gemini-4-hydrogen','Google Gemini 4 Hydrogen'],
  ['openai/gpt-oss-120b','Groq GPT OSS 120B'],
  ['qwen/qwen3.8-27b','Groq Qwen 3.8 27B'],
  ['z-ai/glm-5.3:free','OpenRouter GLM 5.3 Free'],
  ['moonshotai/kimi-k3.1-pro','NVIDIA Kimi K3.1 Pro'],
- ['deepseek-flash','DeepSeek V4.1 Flash (paid)'],
+ ['deepseek-flash','DeepSeek V4.1 Flash'],
 ];
-function fillLiveMenu(config){
- const previous=liveSelection.value;
- liveSelection.replaceChildren();
- const items=liveMenu.map(([id,label])=>({id,label,available:id==='auto'?config?.auto===true:
-  config?.models.find(x=>x.id===id)?.available===true}));
- for(const x of items){
-  const o=node('option',x.label+(config&&!x.available?' — unavailable':''));
-  o.value=x.id;o.disabled=!x.available;liveSelection.append(o);
- }
- liveSelection.value=items.some(x=>x.id===previous&&x.available)?previous:(items.find(x=>x.available)?.id??'auto');
+function liveModelReady(id){
+ return id==='auto'?liveConfig?.auto===true:liveConfig?.models.find(x=>x.id===id)?.available===true;
 }
+function optionHint(id){
+ if(livePhase==='signin')return 'Sign in to check';
+ if(livePhase==='loading')return 'Checking availability';
+ if(livePhase==='error')return 'Availability unknown';
+ if(livePhase==='off')return 'Not configured';
+ return liveModelReady(id)?'Available':'Not enabled';
+}
+function fillLiveMenu(){
+ liveSelection.replaceChildren();
+ for(const [id,labelText] of liveMenu){
+  const group=node('label',null,'provider-option'), radio=node('input',null,'provider-radio');
+  const line=node('span',null,'provider-row'), icon=node('span','✓','provider-icon'), label=node('span',labelText,'provider-choice-text'), status=node('span',optionHint(id),'provider-status');
+  radio.type='radio';radio.name='liveProvider';radio.value=id;radio.checked=chosenLiveModel===id;
+  icon.setAttribute('aria-hidden','true');
+  if(id==='deepseek-flash')label.append(node('span','Paid','provider-paid'));
+  radio.onchange=()=>{if(!radio.checked)return;chosenLiveModel=id;$('liveConsent').checked=false;showLiveControls();};
+  line.append(icon,label,status);group.append(radio,line);liveSelection.append(group);
+ }
+}
+function refreshLiveMenu(){for(const option of liveSelection.children){const [radio,line]=option.children;line.children[2].textContent=optionHint(radio.value);}}
 function showLiveRow(id){
  const out=liveResults.get(id);if(!out)return null;
- const m=out.meta, r=out.result, box=node('section',null,'live-evidence');
- box.append(node('b','Live check · '+r.verdict.toUpperCase()+' · '+r.issue_type),
-  node('p',r.explanation), node('small','Requested: '+(m.requested_model??'Auto')+' · Used route: '+m.model_used+(m.fallback_triggered?' · Fallback used':'')+' · '+m.http_attempts+' HTTP attempt(s)'));
+ const m=out.meta, r=out.result, prop=out.proposal, box=node('section',null,'live-evidence');
+ if(prop){
+  box.append(node('b',prop.status==='proposed'?'Provisional answer: '+prop.candidate_option_id.toUpperCase():'No unique answer proposed'),
+   node('p',prop.reason));
+ }
+ if(r)box.append(node('b','Live check · '+r.verdict.toUpperCase()+' · '+r.issue_type),node('p',r.explanation));
+ else box.append(node('p','No translation verdict.'));
+ const route=m?.model_used??m?.original_proposal?.model_used;
+ if(route)box.append(node('small','Used route: '+route+' · '+m.http_attempts+' HTTP request(s)'));
  return box;
 }
 function currentPair(row){
@@ -716,7 +920,7 @@ function currentPair(row){
   const out={id:row.id,question:target?selectionTarget(row,'stem'):row[side].stem,options:[]};
   for(const l of ['a','b','c','d']){
    const k='option_'+l,t=target?selectionTarget(row,k):row[side][k];
-   if(typeof t==='string'&&t.trim())out.options.push({id:l,text:t,correct:l===row.correct_option});
+   if(typeof t==='string'&&t.trim())out.options.push({id:l,text:t,correct:l===effectiveAnswer(row).correct_option});
   }
   const f=target?selectionTarget(row,'feedback'):row[side].feedback;
   if(typeof f==='string')out.feedback_correct=f;
@@ -725,9 +929,19 @@ function currentPair(row){
  return {source:project('en',false),target:project('ru',true)};
 }
 function showLiveControls(){
- const selected=liveSelection.value, model=liveConfig?.models.find(x=>x.id===selected);
- livePaid.hidden=model?.paid!==true;
- liveButton.disabled=liveBusy||!workspace.signedIn()||!(selected==='auto'?liveConfig?.auto:model?.available);
+ const paid=chosenLiveModel==='deepseek-flash', signed=workspace.signedIn();
+ livePaid.hidden=!paid;
+ let reason='';
+ if(liveBusy)reason='A check is already running.';
+ else if(livePhase==='off')reason='Live checks aren’t configured for this build. Local review still works.';
+ else if(!signed||livePhase==='signin')reason='Sign in through Workspace to run a live check.';
+ else if(livePhase==='loading')reason='Checking which models this Preview can use…';
+ else if(livePhase==='error')reason='Model availability couldn’t be loaded. Reopen this panel to retry.';
+ else if(!liveModelReady(chosenLiveModel)){
+  reason=liveConfig?.auto||liveConfig?.models.some(x=>x.available)?'This model isn’t enabled for this Preview. Choose an available model.':'No live models are enabled for this Preview.';
+ }else if(paid&&!$('liveConsent').checked)reason='Approve paid use for this question to run DeepSeek.';
+ liveButton.disabled=Boolean(reason);
+ $('liveGate').textContent=reason;
 }
 const errorLabels={sign_in_required:'Sign in through Workspace and try again.',not_allowed:'This invited account is not approved for live checks.',
 live_check_not_configured:'Live checks are disabled in this build.',workspace_limit:'The workspace limit was reached. Wait at least 4 seconds between checks; daily limit is 12.',
@@ -738,7 +952,9 @@ provider_error:'The provider is temporarily unavailable.',timeout:'The provider 
 transport_error:'Could not reach the provider; there is no verdict.',provider_rejected:'The provider rejected the call.',
 billing_required:'The provider requires billing. No further requests were attempted.',
 authentication_rejected:'The model provider rejected the configured credential.',
-invalid_response:'The provider did not return a valid result; nothing was marked checked.'};
+invalid_response:'The provider did not return a valid result; nothing was marked checked.',
+invalid_source_item_for_proposal:'The original question or options exceed the proposal checker format limits.',
+operational_content_not_supported:'This checker only handles educational or defensive review, not operational cyber procedures.'};
 function explainLive(data,retry){
  const suffix=retry?' Retry after '+retry+' seconds.':'';
  const m=data?.meta;
@@ -749,36 +965,40 @@ $('openlive').onclick=async()=>{
  const r=DATA.rows.find(x=>x.uid===choice);
  if(!r){$('localStatus').textContent='Select a question first.';return;}
  liveRow=r;liveData=DATA;liveStatus.textContent='';$('liveItem').textContent=r.dataset+' · '+r.id;
- const opening=++liveMenuNonce;liveConfig=null;livePaid.hidden=true;$('liveConsent').checked=false;fillLiveMenu(null);showLiveControls();
+ const opening=++liveMenuNonce;
+ liveConfig=null;$('liveConsent').checked=false;
+ livePhase=!__DASHBOARD_LIVE_PREVIEW__?'off':workspace.signedIn()?'loading':'signin';
+ fillLiveMenu();showLiveControls();
  liveDialog.showModal();
- if(!__DASHBOARD_LIVE_PREVIEW__){liveStatus.textContent='Live checks are not configured for this build. Local review still works.';return;}
- if(!workspace.signedIn()){liveStatus.textContent='Sign in through Workspace with your invited QA account first.';return;}
+ if(livePhase!=='loading')return;
  try{
-  liveStatus.textContent='Reading model availability…';
   const latest=await workspace.liveStatus();
   if(opening!==liveMenuNonce||!liveDialog.open)return;
-  liveConfig=latest;fillLiveMenu(latest);
-  liveStatus.textContent=latest.auto||latest.models.some(x=>x.available)?'':'No live models are enabled for this Preview.';
- }catch{if(opening===liveMenuNonce&&liveDialog.open)liveStatus.textContent='Model availability could not be read.';}
- showLiveControls();
+  liveConfig=latest;livePhase='ready';
+ }catch{if(opening===liveMenuNonce&&liveDialog.open)livePhase='error';}
+ if(opening===liveMenuNonce&&liveDialog.open){refreshLiveMenu();showLiveControls();}
 };
 $('liveClose').onclick=()=>liveDialog.close();
-liveSelection.onchange=()=>{$('liveConsent').checked=false;showLiveControls();};
+$('liveConsent').onchange=()=>showLiveControls();
 $('liveForm').onsubmit=async e=>{
  e.preventDefault();const row=liveRow, dataset=liveData;
  if(liveButton.disabled||!row||dataset!==DATA||liveBusy)return;
- const sel=liveSelection.value, paid=liveConfig?.models.some(x=>x.id===sel&&x.paid);
- if(paid&&!$('liveConsent').checked){liveStatus.textContent='Confirm paid DeepSeek usage before running.';return;}
+ const sel=chosenLiveModel, paid=sel==='deepseek-flash';
+ if(!liveModelReady(sel)||!workspace.signedIn()||paid&&!$('liveConsent').checked)return;
  const pair=currentPair(row);
- liveBusy=true;showLiveControls();liveStatus.textContent='Checking one question…';
+ liveBusy=true;showLiveControls();liveStatus.textContent=effectiveAnswer(row).correct_option?'Checking the translation…':'Reading the original first; up to two model requests…';
  try{
   const {data,retry}=await workspace.runLive({...pair,mode:sel==='auto'?'auto':'single',model_id:sel==='auto'?null:sel,allow_paid:Boolean(paid)});
-  if(!data.result){liveStatus.textContent=explainLive(data,retry);return;}
+  if(!data.result&&!data.proposal){liveStatus.textContent=explainLive(data,retry);return;}
   if(dataset!==DATA||JSON.stringify(currentPair(row))!==JSON.stringify(pair)){
    liveStatus.textContent='This result was for an older local version and was not applied.';return;
   }
   liveResults.set(row.uid,{...data,pair});
-  liveStatus.textContent='Live verdict: '+data.result.verdict.toUpperCase()+' · Used route: '+data.meta.model_used+(data.meta.fallback_triggered?' (fallback)':'')+'. No translation was changed.';
+  if(data.result){
+   liveStatus.textContent=(data.proposal?'Provisional answer '+data.proposal.candidate_option_id.toUpperCase()+' · ':'')+
+     'Live verdict: '+data.result.verdict.toUpperCase()+' · Used route: '+data.meta.model_used+'. No answer key or translation was saved.';
+  }else if(data.error)liveStatus.textContent=(data.proposal?'Provisional answer '+data.proposal.candidate_option_id.toUpperCase()+'. ':'')+explainLive(data,retry);
+  else liveStatus.textContent='No translation verdict. The original did not yield a unique answer: '+data.proposal.reason;
   view='review';render();
  }catch{liveStatus.textContent='Could not complete the live check. Local work remains unchanged.';}
  finally{liveBusy=false;showLiveControls();}
