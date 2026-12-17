@@ -1,0 +1,7 @@
+# Existing OpenRouter production primary slot, no account rotation
+
+Base f6e7bec public free dashboard. This is a separate patch from dormant paid DeepSeek. Apply only its two backend files and test; no auth, database, prompts, paid models, other provider or UI changes. For the already-authorized free route `z-ai/glm-5.3:free` only, an explicit Functions-only Production value `QA_OPENROUTER_PUBLIC_PRIMARY_SLOT=2` uses the existing `OPENROUTER_API_KEY_2` as the sole primary. With this setting it never looks up slot one and cannot switch credential on rate limit, auth, or provider failure. Missing selected credential leaves the route unavailable. Invalid explicit slot disables only this model; no fallback. Preview retains its independently isolated config.
+
+Exact free model in every outbound request, no `models` fallback list. Official support: [GLM 5.3 free](https://openrouter.ai/z-ai/glm-5.3%3Afree) lists low reasoning, and [OpenRouter provider routing](https://openrouter.ai/docs/guides/routing/provider-selection) documents `allow_fallbacks: false` and `require_parameters: true`. Other routes are unaffected. Provider may reject or timeout; no improved live speed or entitlement is claimed by mocks. Keep public free allowlist, existing shared quota and specific verified billing entitlement. No effect on app auth or paid-model behavior.
+
+Offline: `node --test tests/openrouter-primary.test.mjs`. No environment edit, provider call, deployment or account access.
