@@ -5,18 +5,23 @@
 //
 // Provider keys are read from DEMO_ENV_FILE (default ~/smartcat-quiz-qa/.env) and stay on this machine.
 // The Supabase sign-in and shared rate counter are replaced by a local in-memory cap (DEMO_MAX_CHECKS).
+// The Haiku budget (reserve/settle) and the run History are emulated in memory; they reset on restart.
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 import { handler } from './lib/live.mjs';
+import { runsHandler } from './lib/runs.mjs';
+import { HAIKU_RESERVE, haikuMicroUsd } from './lib/haiku-budget.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8787);
 const MAX_CHECKS = Number(process.env.DEMO_MAX_CHECKS || 300);
 const envFile = process.env.DEMO_ENV_FILE || path.join(os.homedir(), 'smartcat-quiz-qa/.env');
 const MODELS = process.env.DEMO_MODELS || 'anthropic/claude-haiku-5.5';
+const HAIKU_CAP = Number(process.env.DEMO_HAIKU_CAP_MICRO_USD || 200000);
 
 const keys = {};
 for (const line of fs.readFileSync(envFile, 'utf8').split('\n')) {
@@ -30,21 +35,58 @@ const env = {
   QA_PUBLIC_GUEST_RPC_SECRET: '0'.repeat(64),
   QA_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_local_demo_placeholder_000',
   QA_CONFIRMED_FREE_MODELS: MODELS,
+  QA_HAIKU_PAID_ENABLED: 'true',
+  QA_RUNS_HISTORY_ENABLED: 'true',
 };
 
-let used = 0;
+let used = 0, committed = 0;
+const holds = new Map(), runs = [];
 const SB = 'https://htpcjdwaqzeegftujqdm.supabase.co';
+const reply = v => Promise.resolve(new Response(JSON.stringify(v), { status: 200 }));
 const io = (url, opts) => {
-  if (String(url).startsWith(SB)) {
-    if (String(url).endsWith('/rpc/claim_quiz_qa_public_guest')) {
+  const u = String(url);
+  if (u.startsWith(SB)) {
+    const body = opts?.body ? JSON.parse(opts.body) : null;
+    if (u.endsWith('/rpc/claim_quiz_qa_public_guest')) {
       used += 1;
-      return Promise.resolve(new Response(JSON.stringify(used <= MAX_CHECKS ? 'allow' : 'limit'), { status: 200 }));
+      return reply(used <= MAX_CHECKS ? 'allow' : 'limit');
+    }
+    if (u.endsWith('/rpc/reserve_quiz_qa_haiku')) {
+      if (++used > MAX_CHECKS) return reply({ status: 'limit' });
+      if (committed + HAIKU_RESERVE > HAIKU_CAP) return reply({ status: 'budget' });
+      committed += HAIKU_RESERVE;
+      const id = crypto.randomUUID();
+      holds.set(id, { at: Date.now(), charged: null, run: null });
+      return reply({ status: 'reserved', id });
+    }
+    if (u.endsWith('/rpc/settle_quiz_qa_haiku')) {
+      const h = holds.get(body.reservation_id);
+      if (!h || h.charged !== null) return reply(false);
+      h.charged = Math.max(haikuMicroUsd(body.input_tokens, body.output_tokens), body.cost_micro_usd ?? 0);
+      committed = Math.min(HAIKU_CAP, committed - HAIKU_RESERVE + h.charged);
+      return reply(true);
+    }
+    if (u.endsWith('/rpc/record_quiz_qa_run')) {
+      const hs = body.receipt_ids.map(id => holds.get(id));
+      if (hs.some(h => !h || h.run || Date.now() - h.at > 2 * 3600e3)) return reply({ status: 'stale' });
+      const run = { id: crypto.randomUUID(), created_at: new Date().toISOString(), model: body.run_model, source_label: body.run_label,
+        question_count: hs.length, flagged_count: body.run_results.filter(r => r.verdict !== 'ok').length,
+        duration_ms: body.run_duration_ms, cost_micro_usd: hs.reduce((a, h) => a + (h.charged ?? HAIKU_RESERVE), 0), results: body.run_results };
+      hs.forEach(h => { h.run = run.id; });
+      runs.unshift(run);
+      return reply({ status: 'recorded', id: run.id });
+    }
+    if (u.includes('/rest/v1/quiz_qa_runs?')) {
+      const id = /[?&]id=eq\.([0-9a-f-]{36})/.exec(u)?.[1];
+      if (id) return reply(runs.filter(r => r.id === id));
+      return reply(runs.slice(0, 50).map(({ results, ...r }) => r));
     }
     return Promise.resolve(new Response('null', { status: 503 }));
   }
   return fetch(url, opts);
 };
 const live = handler({ env, io });
+const history = runsHandler({ env, io });
 
 const page = fs.readFileSync(path.join(root, 'site/index.template.html'), 'utf8')
   .replace('__PRIVATE_QA_PUBLIC_KEY__', '""')
@@ -57,13 +99,13 @@ const types = { '.html': 'text/html; charset=utf-8', '.json': 'application/json'
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host}`);
-    if (url.pathname === '/api/quiz-live-check') {
+    if (url.pathname === '/api/quiz-live-check' || url.pathname === '/api/quiz-runs') {
       const chunks = [];
       for await (const c of req) chunks.push(c);
       const body = chunks.length ? Buffer.concat(chunks) : undefined;
       const headers = { ...req.headers };
       delete headers.origin; // same machine; the handler's origin check expects the public URL
-      const r = await live(new Request(url, { method: req.method, headers, body: req.method === 'POST' ? body : undefined }));
+      const r = await (url.pathname === '/api/quiz-runs' ? history : live)(new Request(url, { method: req.method, headers, body: req.method === 'POST' ? body : undefined }));
       res.writeHead(r.status, Object.fromEntries(r.headers));
       return res.end(Buffer.from(await r.arrayBuffer()));
     }
@@ -81,5 +123,5 @@ http.createServer(async (req, res) => {
     res.writeHead(500); res.end('error');
   }
 }).listen(PORT, '127.0.0.1', () => {
-  console.log(`Demo: http://localhost:${PORT}  models: ${MODELS}  keys loaded: ${Object.keys(keys).length}  check cap: ${MAX_CHECKS}`);
+  console.log(`Demo: http://localhost:${PORT}  models: ${MODELS}  keys loaded: ${Object.keys(keys).length}  check cap: ${MAX_CHECKS}  Haiku budget: ${HAIKU_CAP} micro-USD (in memory)`);
 });

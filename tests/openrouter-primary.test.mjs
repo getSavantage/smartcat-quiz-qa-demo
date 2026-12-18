@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {makeDeployHandler} from '../lib/deploy-context.mjs';
 import {handler} from '../lib/live.mjs';
 const M='z-ai/glm-5.3:free',uid='12345678-1234-4234-8234-123456789012',PROD={deploy:{context:'production',published:true}};
-const raw={QA_LIVE_ENABLED:'true',QA_PRODUCTION_LIVE_ENABLED:'true',QA_PUBLIC_GUEST_ENABLED:'true',QA_PUBLIC_GUEST_RPC_SECRET:'b'.repeat(64),QA_CONFIRMED_FREE_MODELS:M,
+const raw={QA_HAIKU_PAID_ENABLED:'false',QA_LIVE_ENABLED:'true',QA_PRODUCTION_LIVE_ENABLED:'true',QA_PUBLIC_GUEST_ENABLED:'true',QA_PUBLIC_GUEST_RPC_SECRET:'b'.repeat(64),QA_CONFIRMED_FREE_MODELS:M,
  QA_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_TEST_ONLY_ABCDEFGHIJKLMNOP',QA_OPENROUTER_PUBLIC_PRIMARY_SLOT:'2',OPENROUTER_API_KEY_2:'fake_selected_primary_02'};
 const source={id:'q1',question:'Which fruit is yellow when ripe?',options:[{id:'a',text:'Banana',correct:false},{id:'b',text:'Blueberry',correct:false}]};
 const path='https://prod.invalid/api/quiz-live-check';
