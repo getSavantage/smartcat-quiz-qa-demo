@@ -53,4 +53,3 @@ Without the server, `node render.cjs` builds an offline page in `publish/`. It h
 | `demo-server.mjs` | Local server for demos |
 | `tests/` | `node --test tests/*.test.mjs` |
 | `docs/EVAL.md` | Evaluation |
-| `docs/internal/` | Deployment and rollout notes (Netlify, Supabase, provider gating) |
