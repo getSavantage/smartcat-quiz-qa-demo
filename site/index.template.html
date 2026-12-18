@@ -919,7 +919,7 @@ for(const t of ['search','targetsearch'])$(t).oninput=()=>{render();$('segments'
 $('statefilter').onchange=()=>render();
 $('stateChip').onclick=()=>{$('statefilter').value=$('statefilter').value==='pending'?'':'pending';render();$('segments').scrollTop=0;};
 $('logicChip').onclick=()=>{filter=filter==='issues'?'all':'issues';view='review';render();$('segments').scrollTop=0;};
-$('addfilters').onclick=()=>{const f=$('filterdrawer');f.hidden=!f.hidden;$('addfilters').setAttribute('aria-expanded',String(!f.hidden));};
+$('addfilters').onclick=()=>{const f=$('filterdrawer');f.hidden=!f.hidden;if(!f.hidden){const b=$('addfilters').getBoundingClientRect?.();if(b){f.style.position='fixed';f.style.top=(b.bottom+4)+'px';f.style.right=Math.max(4,innerWidth-b.right)+'px';}}$('addfilters').setAttribute('aria-expanded',String(!f.hidden));};
 function drawerBounds(height){
  const total=Math.max(0,Number.isFinite(height)?Math.round(height):0);
  const sectionVisible=Math.min(145,Math.round(total*.37)), chrome=46;
