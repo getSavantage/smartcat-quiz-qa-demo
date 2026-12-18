@@ -16,7 +16,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8787);
 const MAX_CHECKS = Number(process.env.DEMO_MAX_CHECKS || 300);
 const envFile = process.env.DEMO_ENV_FILE || path.join(os.homedir(), 'smartcat-quiz-qa/.env');
-const MODELS = process.env.DEMO_MODELS || 'anthropic/claude-haiku-5.5,openai/gpt-oss-120b,qwen/qwen3.8-27b';
+const MODELS = process.env.DEMO_MODELS || 'anthropic/claude-haiku-5.5';
 
 const keys = {};
 for (const line of fs.readFileSync(envFile, 'utf8').split('\n')) {
