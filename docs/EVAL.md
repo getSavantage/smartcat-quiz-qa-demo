@@ -7,7 +7,6 @@
 - Is the original itself wrong?
 
 Built-in translation QA does not look at question + options + key as one unit.
-On Test A it raised **368 warnings and found none of the test problems below**.
 
 ## Data
 

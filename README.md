@@ -11,7 +11,7 @@ A fluent translation can still break an exam:
 - **Two correct answers.** Two options become synonyms in the translation.
 - **Broken originals.** The source question itself is wrong, and the translation faithfully copies the mistake.
 
-On a real 116-question quiz translated by Smartcat AI, the built-in QA raised **368 warnings and caught none of these**.
+Smartcat's built-in QA checks the translation of each segment. It does not check whether the test still works.
 
 ## What the prototype does
 
