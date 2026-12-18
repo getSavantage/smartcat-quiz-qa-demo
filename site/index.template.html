@@ -630,7 +630,25 @@ function echoHint(r){
  if(!r||r.checker!==null)return null;
  const key=effectiveAnswer(r).correct_option, ruSide={stem:selectionTarget(r,'stem')};
  for(const l of ['a','b','c','d'])ruSide['option_'+l]=selectionTarget(r,'option_'+l);
- const ru=echoOf(ruSide,key), en=echoOf(r.en,key);
+ return echoCore(ruSide,r.en,key);
+}
+function ruleFix(r,hint){
+ // Deterministic fix: drop a parenthetical the translation added to the question
+ // when it carries a matched word and is not in the English question.
+ if(!hint)return null;
+ const stem=selectionTarget(r,'stem')??'', en=String(r.en.stem??'').toLowerCase(), words=hint.words.map(w=>w.toLowerCase());
+ let fixed=stem;
+ for(const m of stem.matchAll(/\s*\(([^()]{1,60})\)/g)){
+  const inner=m[1].toLowerCase();
+  if(words.some(w=>inner.includes(w))&&!en.includes(inner))fixed=fixed.replace(m[0],'');
+ }
+ if(fixed===stem)return null;
+ const ruSide={stem:fixed};for(const l of ['a','b','c','d'])ruSide['option_'+l]=selectionTarget(r,'option_'+l);
+ const left=echoCore(ruSide,r.en,hint.key);
+ return left&&left.words.length>=hint.words.length?null:{field:'stem',quote:stem,fixed,left:left?.words??[]};
+}
+function echoCore(ruSide,enSide,key){
+ const ru=echoOf(ruSide,key), en=echoOf(enSide,key);
  if(!ru||!en)return null;
  const fresh=[...ru.keys()].filter(x=>!(/^[\x00-\x7f]+$/.test(x)&&en.has(x)));
  if(!fresh.length||ru.size<=en.size)return null;
@@ -809,16 +827,19 @@ function qaDetail(r,a,b){
   c.append(node('p',v.explanation));
   if(v.issue_type==='source_error')c.append(node('p','Send to the source author. No translation edit is proposed.','muted'));
   a.append(c);
- }else if(v?.verdict==='ok')a.append(node('p',model+' · no test-logic issue found.','ai-ok'));
+ }else if(v?.verdict==='ok')a.append(node('p',hint?model+' did not flag this. The rule did. The editor decides.':model+' · no test-logic issue found.','ai-ok'));
  else if(live?.proposal)a.append(node('p','No AI verdict. '+(live.proposal.reason??''),'ai-ok'));
  else if(accepted.length)a.append(node('p','Edit accepted. Press “Check this question” to recheck the new translation.','ai-ok'));
  else if(!hint)a.append(node('p','AI check not run yet.','ai-ok'));
  a.append(compare(r));
  // right pane: suggested fix first, everything else folded
- if(v?.repair&&v.issue_type!=='source_error'){
-  const {field,quote,fixed}=v.repair, where=field==='stem'?'Question':field==='feedback'?'Feedback':'Option '+field.at(-1).toUpperCase();
+ const rfix=(v?.repair&&v.issue_type!=='source_error')?null:ruleFix(r,hint);
+ const fix=(v?.repair&&v.issue_type!=='source_error')?v.repair:rfix, by=rfix?'the rule':model;
+ if(fix){
+  const {field,quote,fixed}=fix, where=field==='stem'?'Question':field==='feedback'?'Feedback':'Option '+field.at(-1).toUpperCase();
   const edits=state[r.uid]??={fields:Object.create(null),selected:'stem'};
-  b.append(node('h2','Suggested fix'),node('p',where+' · proposed by '+model,'muted'));
+  b.append(node('h2','Suggested fix'),node('p',where+' · proposed by '+by,'muted'));
+  if(rfix?.left?.length)b.append(node('p','Removes the added gloss. “'+rfix.left.join('”, “')+'” still matches. Keep it if it is the standard term, or rephrase.','muted'));
   const ta=node('textarea');ta.value=fixed;ta.setAttribute('aria-label','Suggested fix');
   const act=node('div',null,'actions'),yes=node('button','Accept fix','primary'),no=node('button','Reject'),note=node('span',null,'muted');
   const prior=edits.fields[field];
