@@ -1,0 +1,176 @@
+<?xml version="1.0" ?>
+<manifest
+  identifier="jBJMDN1WW1nKKvYd3vyZfSys9SjDaXkUujbGgeII"
+  version="1"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                      http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd"
+>
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <adlcp:location>metadata.xml</adlcp:location>
+  </metadata>
+  <organizations default="articulate_rise">
+      <organization identifier="articulate_rise">
+      <title>FEMA Emergency Management Knowledge Reviews</title>
+      <item identifier="i1" identifierref="r1" isvisible="true">
+        <title>FEMA Emergency Management Knowledge Reviews</title>
+        <adlcp:datafromlms>datafromlms</adlcp:datafromlms>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="r1" type="webcontent" adlcp:scormtype="sco" href="scormdriver/indexAPI.html">
+      
+        <file href="scormcontent/lib/rise/5d04eccb.js" />
+      
+        <file href="scormcontent/lib/rise/dff4e2dd.css" />
+      
+        <file href="scormcontent/lib/sandbox/sandbox.html" />
+      
+        <file href="scormcontent/lib/ai-scenario/entry.js" />
+      
+        <file href="scormcontent/lib/mondrian/entry.js" />
+      
+        <file href="scormcontent/lib/sandbox/7da31c8f.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/57960b97.js" />
+      
+        <file href="scormcontent/lib/mondrian/67ca90d9.js" />
+      
+        <file href="scormcontent/lib/sandbox/4adfab46.css" />
+      
+        <file href="scormcontent/lib/ai-scenario/841684f2.js" />
+      
+        <file href="scormcontent/lib/mondrian/696a7ebe.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/6237cfa3.js" />
+      
+        <file href="scormcontent/lib/learn_dist/entry.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/312c66b0.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/5e51779a.js" />
+      
+        <file href="scormcontent/lib/learn_dist/9b1f8619.js" />
+      
+        <file href="scormcontent/lib/learn_dist/9b7d6e9a.css" />
+      
+        <file href="scormcontent/lib/learn_dist/886ea310.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/c4a62a30.js" />
+      
+        <file href="scormcontent/lib/mondrian/37514259.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/4067c28e.js" />
+      
+        <file href="scormcontent/lib/mondrian/ae66c3ec.js" />
+      
+        <file href="scormcontent/lib/mondrian/3868877e.js" />
+      
+        <file href="scormcontent/lib/mondrian/5d56aa22.js" />
+      
+        <file href="scormcontent/lib/rise/ae7dba5d.js" />
+      
+        <file href="scormcontent/lib/rise/078fdafe.css" />
+      
+        <file href="scormcontent/lib/rise/c06a6c58.js" />
+      
+        <file href="scormcontent/lib/rise/9aede266.ttf" />
+      
+        <file href="scormcontent/lib/rise/bff47411.woff" />
+      
+        <file href="scormcontent/lib/rise/bd22f14a.js" />
+      
+        <file href="scormcontent/lib/rise/92a687bc.js" />
+      
+        <file href="scormcontent/lib/rise/293fe2d6.js" />
+      
+        <file href="scormcontent/lib/rise/a92a71a0.js" />
+      
+        <file href="scormcontent/lib/rise/666b9e7c.js" />
+      
+        <file href="scormcontent/lib/rise/2898a387.js" />
+      
+        <file href="scormcontent/lib/rise/076ea487.js" />
+      
+        <file href="scormcontent/lib/rise/769d5f71.js" />
+      
+        <file href="scormcontent/lib/rise/069d6516.js" />
+      
+        <file href="scormcontent/lib/rise/b1cca425.js" />
+      
+        <file href="scormcontent/lib/rise/4c910333.js" />
+      
+        <file href="scormcontent/lib/rise/fbaeb7b1.js" />
+      
+        <file href="scormcontent/lib/rise/1a7e8a87.js" />
+      
+        <file href="scormcontent/lib/rise/a0183a5c.js" />
+      
+        <file href="scormcontent/lib/rise/4d09d8de.js" />
+      
+        <file href="scormcontent/lib/rise/f296322d.js" />
+      
+        <file href="scormcontent/lib/rise/6fa54187.js" />
+      
+        <file href="scormdriver/driverOptions.js" />
+      
+        <file href="scormdriver/indexAPI.html" />
+      
+        <file href="scormdriver/goodbye.html" />
+      
+        <file href="scormcontent/index.html" />
+      
+        <file href="scormdriver/lib/dist/75b507a5.js" />
+      
+        <file href="scormcontent/lib/dist/efe07b98.js" />
+      
+        <file href="scormcontent/assets/small.png" />
+      
+        <file href="scormcontent/lib/fonts/Merriweather-Black.woff" />
+      
+        <file href="scormcontent/lib/fonts/Lato2-Regular.woff" />
+      
+        <file href="scormcontent/assets/27_nature.jpg" />
+      
+        <file href="scormcontent/lib/fonts/Lato2-Italic.woff" />
+      
+        <file href="scormcontent/lib/fonts/Lato2-Bold.woff" />
+      
+        <file href="scormdriver/AICCComm.html" />
+      
+        <file href="scormdriver/scormdriver.js" />
+      
+        <file href="scormdriver/lms-interface.js" />
+      
+        <file href="scormdriver/browsersniff.js" />
+      
+        <file href="scormcontent/lib/fonts/Lato2-Black.woff" />
+      
+        <file href="scormdriver/blank.html" />
+      
+        <file href="scormcontent/lib/fonts/Merriweather-Italic.woff" />
+      
+        <file href="scormcontent/lib/fonts/Merriweather-Light.woff" />
+      
+        <file href="scormdriver/auto-scripts/AutoCompleteSCO.js" />
+      
+        <file href="scormcontent/lib/fonts/Lato2-Light.woff" />
+      
+        <file href="scormcontent/lib/fonts/Merriweather-Bold.woff" />
+      
+        <file href="scormdriver/auto-scripts/AutoBookmark.js" />
+      
+        <file href="scormcontent/lib/fonts/Merriweather-Regular.woff" />
+      
+        <file href="scormdriver/auto-scripts/CourseExit.js" />
+      
+        <file href="scormcontent/runtime-data.js" />
+      
+    </resource>
+  </resources>
+</manifest>

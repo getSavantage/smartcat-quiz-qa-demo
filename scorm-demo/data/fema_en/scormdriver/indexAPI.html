@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- 
+course package version: ujbGgeII
+rise_frontend sha: 5e1795d9e0ef71737cc28619c0487510c66a3b4d
+ai_scenario sha: c4d44a7d0ad31c58c4b0ce4c282d303609604e1b
+learn_distribution_frontend sha: df958216fd25748e4ff133c69ae0f1582c7ac4be
+mondrian sha: 983ad664cb3dca84ca55ae0816baabfddac40310
+sandbox sha: 3762803109c1967ac3239cddc63670a040913922
+ -->
+
+
+<html lang="en">
+  <!-- /* Copyright © 2003-2013 Rustici Software, LLC  All Rights Reserved. www.scorm.com */ -->
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="utf-8">
+    <title>Template Course</title>
+
+    <style type="text/css">
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      #content {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+      }
+
+      #content-frame {
+        width: 1px;
+        min-width: 100%;
+      }
+    </style>
+
+    <!-- Resize Hack -->
+    <script>
+      window.resizeTo(screen.width, screen.height)
+    </script>
+
+    <script id="__DRIVER_CONFIG__" type="application/json">
+      {"coursePackageVersion":"ujbGgeII","lmsTarget":"scorm12","resetLearnerData":false,"quizId":"dhxWGeWNc22VLSsf1gNMyH9IAnzqKBj1","storylineId":null,"completionPercentage":100,"reporting":"passed-incomplete"}
+    </script>
+
+    
+    <script src="lib/dist/75b507a5.js"></script>
+
+    
+
+    <script src="driverOptions.js"></script>
+    <script src="scormdriver.js"></script>
+    <script src="lms-interface.js"></script>
+  </head>
+
+  <body>
+    <div id="content">
+      <iframe title="Template Course" id="content-frame" name="scormdriver_content" width="100%" height="100%" scrolling="no" frameborder="0" src="blank.html" onload="updateIframesLoadedCount()" allowfullscreen></iframe>
+
+      <iframe title="Intentionally blank" aria-hidden="true" name="AICCComm" src="AICCComm.html" frameborder="0" onload="updateIframesLoadedCount()" style="display: none;"></iframe>
+
+      <iframe title="Intentionally blank" aria-hidden="true" name="rusticisoftware_aicc_results" src="blank.html" frameborder="0" onload="updateIframesLoadedCount()" style="display: none;"></iframe>
+
+      <iframe title="Intentionally blank" aria-hidden="true" name="NothingFrame" src="blank.html" frameborder="0" onload="updateIframesLoadedCount()" style="display: none;"></iframe>
+    </div>
+
+    <!-- Set iframes to mimic frames -->
+    <script type="text/javascript">
+      window.scormdriver_content = window.frames['scormdriver_content']
+      window.AICCComm = window.frames['AICCComm']
+      window.rusticisoftware_aicc_results = window.frames['rusticisoftware_aicc_results']
+      window.NothingFrame = window.frames['NothingFrame']
+    </script>
+  </body>
+</html>

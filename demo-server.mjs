@@ -15,6 +15,7 @@ import crypto from 'node:crypto';
 import { handler } from './lib/live.mjs';
 import { runsHandler } from './lib/runs.mjs';
 import { HAIKU_RESERVE, haikuMicroUsd } from './lib/haiku-budget.mjs';
+import { scormRoutes } from './scorm-demo/server-routes.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8787);
@@ -87,6 +88,7 @@ const io = (url, opts) => {
 };
 const live = handler({ env, io });
 const history = runsHandler({ env, io });
+const scorm = scormRoutes({ env: keys }); // SCORM quiz check: GET /api/scorm/report, POST /api/scorm/check
 
 const page = fs.readFileSync(path.join(root, 'site/index.template.html'), 'utf8')
   .replace('__PRIVATE_QA_PUBLIC_KEY__', '""')
@@ -99,6 +101,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.json': 'application/json'
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host}`);
+    if (await scorm(req, res, url)) return;
     if (url.pathname === '/api/quiz-live-check' || url.pathname === '/api/quiz-runs') {
       const chunks = [];
       for await (const c of req) chunks.push(c);
@@ -109,6 +112,24 @@ http.createServer(async (req, res) => {
       res.writeHead(r.status, Object.fromEntries(r.headers));
       return res.end(Buffer.from(await r.arrayBuffer()));
     }
+    // ---- Frontend concept pages (owned by the UI work; keep this block self-contained) ----
+    // /            Documents tab: the existing editor + a small tab switcher and "Concept" label (injected here, not in the template)
+    // /scorm       SCORM Studio tab (site/scorm.html), /assets/* its CSS/JS/fonts, /fixtures/report.sample.json fallback data
+    if (url.pathname === '/' || url.pathname === '/index.html') {
+      const tabs = fs.readFileSync(path.join(root, 'site/assets/tabs-snippet.html'), 'utf8');
+      res.writeHead(200, { 'Content-Type': types['.html'], 'Cache-Control': 'no-store' });
+      return res.end(page.replace('</body>', tabs + '</body>'));
+    }
+    if (url.pathname === '/scorm' || url.pathname === '/scorm.html' || url.pathname.startsWith('/assets/') || url.pathname === '/fixtures/report.sample.json') {
+      const ui = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.ttf': 'font/ttf', '.json': 'application/json' };
+      const base = url.pathname.startsWith('/fixtures/') ? path.join(root, 'scorm-demo') : path.join(root, 'site');
+      const f = url.pathname.startsWith('/scorm') ? path.join(base, 'scorm.html') : path.normalize(path.join(base, url.pathname));
+      if (f.startsWith(base + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile()) {
+        res.writeHead(200, { 'Content-Type': ui[path.extname(f)] || types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+        return res.end(fs.readFileSync(f));
+      }
+    }
+    // ---- end frontend concept pages ----
     if (url.pathname === '/' || url.pathname === '/index.html') {
       res.writeHead(200, { 'Content-Type': types['.html'], 'Cache-Control': 'no-store' });
       return res.end(page);

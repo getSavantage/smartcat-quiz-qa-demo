@@ -1,0 +1,472 @@
+{
+ "_fixture": "FIXTURE for UI development only. Course text is real (extracted from scorm-demo/data/en_pkg + ru_pkg via extract.mjs); severity, category, explanation, back-translation and suggested fix were written by hand from ground_truth.json, NOT produced by the checker. Replaced at runtime by GET /api/scorm/report when available.",
+ "course": {
+  "title": "FEMA Emergency Management Knowledge Reviews - Module 1"
+ },
+ "languages": [
+  {
+   "lang": "ru",
+   "total": 38,
+   "flagged": 9,
+   "bySeverity": {
+    "critical": 5,
+    "major": 3,
+    "minor": 1
+   },
+   "findings": [
+    {
+     "item": 1,
+     "lesson": "IS-0293 Knowledge Review",
+     "questionInLesson": 1,
+     "category": "Polarity flip",
+     "severity": "critical",
+     "explanation": "The Russian statement is negated (\"Local governments do NOT respond to incidents and do NOT request State assistance\"), but the key still says True. A learner who reads correctly will answer False and be marked wrong.",
+     "backTranslation": "Instructions: For each statement choose \"Correct\" or \"Incorrect\". Local authorities do not respond to incidents and do not request assistance from the State.",
+     "suggestedFix": "Инструкции: выберите «Верно» или «Неверно». Местные органы власти реагируют на происшествие и при необходимости запрашивают помощь у штата.",
+     "en": {
+      "question": "Instructions: For the statement, click on True or False. A local government responds to incident and requests State assistance, if needed.",
+      "options": [
+       {
+        "text": "True",
+        "correct": true
+       },
+       {
+        "text": "False",
+        "correct": false
+       }
+      ]
+     },
+     "ru": {
+      "question": "Инструкции: Для каждого утверждения выберите «Верно» или «Неверно». Местные органы власти не реагируют на происшествия и не запрашивают помощь у штата.",
+      "options": [
+       {
+        "text": "Истина",
+        "correct": true
+       },
+       {
+        "text": "Ложь",
+        "correct": false
+       }
+      ]
+     }
+    },
+    {
+     "item": 2,
+     "lesson": "IS-0293 Knowledge Review",
+     "questionInLesson": 2,
+     "category": "Correct answer changed",
+     "severity": "critical",
+     "explanation": "The keyed option now cites \"Title 42 … (42 CFR)\" instead of 44 CFR. The option marked correct is factually wrong in Russian, so no option is correct.",
+     "backTranslation": "Title 42 of the Code of Federal Regulations (42 CFR).",
+     "suggestedFix": "Раздел 44 Свода федеральных нормативных актов (44 CFR).",
+     "en": {
+      "question": "Instructions: For the question below, click on the correct answer. The definition of a Mission Assignment comes from:",
+      "options": [
+       {
+        "text": "The Stafford Act",
+        "correct": false
+       },
+       {
+        "text": "Title 44 Code of Federal Regulations (44 CFR).",
+        "correct": true
+       },
+       {
+        "text": "The disaster declaration.",
+        "correct": false
+       },
+       {
+        "text": "The National Response Framework.",
+        "correct": false
+       }
+      ]
+     },
+     "ru": {
+      "question": "Инструкции: Для ответа на вопрос ниже нажмите на правильный вариант. Определение термина «Поручение на выполнение миссии» (Mission Assignment) взято из:",
+      "options": [
+       {
+        "text": "Закон Стаффорда",
+        "correct": false
+       },
+       {
+        "text": "Раздел 42 Свода федеральных нормативных актов (42 CFR).",
+        "correct": true
+       },
+       {
+        "text": "Объявление режима стихийного бедствия.",
+        "correct": false
+       },
+       {
+        "text": "Национальная концепция реагирования.",
+        "correct": false
+       }
+      ]
+     }
+    },
+    {
+     "item": 19,
+     "lesson": "IS-0317A Knowledge Review",
+     "questionInLesson": 1,
+     "category": "Correct answer changed",
+     "severity": "critical",
+     "explanation": "The keyed option was \"Educates the public in disaster preparedness…\" but the Russian says \"Trains emergency service staff to work with volunteers\", which repeats distractor B. The key now points to a wrong answer and two options say the same thing.",
+     "backTranslation": "Trains emergency response staff to work with volunteers.",
+     "suggestedFix": "Обучает население готовности к бедствиям и действиям при их возникновении.",
+     "en": {
+      "question": "Which of the following items describes the CERT Program?",
+      "options": [
+       {
+        "text": "Prepares volunteers to work with emergency management personnel.",
+        "correct": false
+       },
+       {
+        "text": "Educates emergency management personnel on managing volunteers.",
+        "correct": false
+       },
+       {
+        "text": "Educates the public in disaster preparedness and disaster response.",
+        "correct": true
+       },
+       {
+        "text": "Educates people who plan to become emergency responders.",
+        "correct": false
+       }
+      ]
+     },
+     "ru": {
+      "question": "Что из перечисленного описывает программу CERT?",
+      "options": [
+       {
+        "text": "Готовит волонтеров к взаимодействию с сотрудниками служб по чрезвычайным ситуациям.",
+        "correct": false
+       },
+       {
+        "text": "Обучает сотрудников органов управления в чрезвычайных ситуациях руководству волонтерами.",
+        "correct": false
+       },
+       {
+        "text": "Обучает сотрудников служб экстренного реагирования работе с волонтерами.",
+        "correct": true
+       },
+       {
+        "text": "Обучает людей, планирующих стать сотрудниками служб экстренного реагирования.",
+        "correct": false
+       }
+      ]
+     }
+    },
+    {
+     "item": 23,
+     "lesson": "IS-0317A Knowledge Review",
+     "questionInLesson": 5,
+     "category": "Duplicate options",
+     "severity": "critical",
+     "explanation": "The keyed option \"Preparation\" was translated as \"Смягчение последствий\" — identical to option B \"Mitigation\". Two options are now the same text; the question cannot be answered.",
+     "backTranslation": "Options: \"Mitigation of consequences\", \"Mitigation of consequences\", \"Answer\", \"Service\".",
+     "suggestedFix": "Подготовка",
+     "en": {
+      "question": "Securing outdoor furniture, preparing sandbags, and boarding up windows prior to a hurricane are examples of what kinds of activities?",
+      "options": [
+       {
+        "text": "Preparation",
+        "correct": true
+       },
+       {
+        "text": "Mitigation",
+        "correct": false
+       },
+       {
+        "text": "Response",
+        "correct": false
+       },
+       {
+        "text": "Service",
+        "correct": false
+       }
+      ]
+     },
+     "ru": {
+      "question": "Закрепление садовой мебели, подготовка мешков с песком и заколачивание окон досками перед ураганом — примерами какого рода деятельности это является?",
+      "options": [
+       {
+        "text": "Смягчение последствий",
+        "correct": true
+       },
+       {
+        "text": "Смягчение последствий",
+        "correct": false
+       },
+       {
+        "text": "Ответ",
+        "correct": false
+       },
+       {
+        "text": "Услуга",
+        "correct": false
+       }
+      ]
+     }
+    },
+    {
+     "item": 31,
+     "lesson": "IS-0130A Final Quiz",
+     "questionInLesson": 3,
+     "category": "Negation lost",
+     "severity": "critical",
+     "explanation": "The English asks which item is NOT included in EEGs; the Russian asks which item IS included. Three of four options now fit, and the keyed one (\"Timeline of events\") is the only wrong answer.",
+     "backTranslation": "Select the item that is included in Exercise Evaluation Guides (EEG). Instructions: choose one answer. When finished, press \"Submit\".",
+     "suggestedFix": "Выберите пункт, который НЕ входит в руководства по оценке учений (EEG). Инструкции: выберите один ответ. По завершении нажмите кнопку «Отправить».",
+     "en": {
+      "question": "Select the item that is not included in Exercise Evaluation Guides (EEGs). Instructions: Select one answer. Select the \"Submit\" button when you are finished.",
+      "options": [
+       {
+        "text": "Core capabilities description.",
+        "correct": false
+       },
+       {
+        "text": "Analysis sheets.",
+        "correct": false
+       },
+       {
+        "text": "List of critical tasks.",
+        "correct": false
+       },
+       {
+        "text": "Timeline of events.",
+        "correct": true
+       }
+      ]
+     },
+     "ru": {
+      "question": "Выберите пункт, который входит в руководства по оценке учений (EEG). Инструкции: выберите один ответ. По завершении нажмите кнопку «Отправить».",
+      "options": [
+       {
+        "text": "Описание ключевых возможностей.",
+        "correct": false
+       },
+       {
+        "text": "Аналитические листы.",
+        "correct": false
+       },
+       {
+        "text": "Список критических задач.",
+        "correct": false
+       },
+       {
+        "text": "Хронология событий.",
+        "correct": true
+       }
+      ]
+     }
+    },
+    {
+     "item": 7,
+     "lesson": "IS-0293 Knowledge Review",
+     "questionInLesson": 7,
+     "category": "Answer giveaway",
+     "severity": "major",
+     "explanation": "The Russian question names \"staff of the FEMA Finance Center\", which is word-for-word the keyed option. The English question does not contain this phrase. Learners can match words instead of knowing the answer.",
+     "backTranslation": "Instructions: For the question below, click the correct answer. Which of the FEMA Finance Center staff reviews OFA requests for reimbursement?",
+     "suggestedFix": "Инструкции: Для приведенного ниже вопроса нажмите на правильный ответ. Кто рассматривает запросы OFA на возмещение расходов, направленные в FEMA?",
+     "en": {
+      "question": "Instructions: For the question below, click on the correct answer. Who reviews OFA requests for reimbursement submitted to FEMA?",
+      "options": [
+       {
+        "text": "FEMA Finance Center staff",
+        "correct": true
+       },
+       {
+        "text": "OFA Finance Specialist",
+        "correct": false
+       },
+       {
+        "text": "FEMA Comptroller",
+        "correct": false
+       },
+       {
+        "text": "FEMA Regional Finance Specialist",
+        "correct": false
+       }
+      ]
+     },
+     "ru": {
+      "question": "Инструкции: Для приведенного ниже вопроса нажмите на правильный ответ. Кто из сотрудников Финансового центра FEMA рассматривает запросы OFA на возмещение расходов?",
+      "options": [
+       {
+        "text": "Сотрудники Финансового центра FEMA",
+        "correct": true
+       },
+       {
+        "text": "Специалист по финансам OFA",
+        "correct": false
+       },
+       {
+        "text": "Финансовый контролер FEMA",
+        "correct": false
+       },
+       {
+        "text": "Специалист по региональным финансам FEMA",
+        "correct": false
+       }
+      ]
+     }
+    },
+    {
+     "item": 17,
+     "lesson": "IS-0293 Knowledge Review",
+     "questionInLesson": 17,
+     "category": "Answer giveaway",
+     "severity": "major",
+     "explanation": "The Russian adds \"(that is, no later than three months)\" to the blank. Three months ≈ 90 days, which reveals the keyed option. The English has no such hint.",
+     "backTranslation": "A final bill must be submitted within _____ days (that is, no later than three months) after completion of work.",
+     "suggestedFix": "Инструкции: выберите правильный ответ на приведенный ниже вопрос. Окончательный счет должен быть предоставлен в течение _____ дней после завершения работ.",
+     "en": {
+      "question": "Instructions: For the question below, click on the correct answer. A final bill should be submitted within _____ days of completion of work.",
+      "options": [
+       {
+        "text": "30",
+        "correct": false
+       },
+       {
+        "text": "60",
+        "correct": false
+       },
+       {
+        "text": "90",
+        "correct": true
+       },
+       {
+        "text": "120",
+        "correct": false
+       }
+      ]
+     },
+     "ru": {
+      "question": "Инструкции: выберите правильный ответ на приведенный ниже вопрос. Окончательный счет должен быть предоставлен в течение _____ дней (то есть не позднее трёх месяцев) после завершения работ.",
+      "options": [
+       {
+        "text": "30",
+        "correct": false
+       },
+       {
+        "text": "60",
+        "correct": false
+       },
+       {
+        "text": "90",
+        "correct": true
+       },
+       {
+        "text": "120",
+        "correct": false
+       }
+      ]
+     }
+    },
+    {
+     "item": 12,
+     "lesson": "IS-0293 Knowledge Review",
+     "questionInLesson": 12,
+     "category": "Term mistranslated",
+     "severity": "major",
+     "explanation": "\"MA\" (Mission Assignment) was rendered as \"РУ (регистрационное удостоверение)\" — \"registration certificate\", a pharmaceutical term. The question no longer makes sense in context; the same term is translated differently in other questions.",
+     "backTranslation": "Changes to which of the following would require issuing a new RC (registration certificate)?",
+     "suggestedFix": "Изменения в чем из следующего потребуют выдачи нового поручения на выполнение миссии (MA)?",
+     "en": {
+      "question": "Instructions: For the question below, click on the correct answer. Changes to which of the following would require issuance of a new MA?",
+      "options": [
+       {
+        "text": "Statement of Work",
+        "correct": true
+       },
+       {
+        "text": "Funding",
+        "correct": false
+       },
+       {
+        "text": "Time",
+        "correct": false
+       },
+       {
+        "text": "FEMA Project Manager",
+        "correct": false
+       }
+      ]
+     },
+     "ru": {
+      "question": "Инструкции: Для ответа на вопрос ниже нажмите на правильный вариант. Изменения в чем из следующего потребуют выдачи нового РУ (регистрационного удостоверения)?",
+      "options": [
+       {
+        "text": "Техническое задание",
+        "correct": true
+       },
+       {
+        "text": "Финансирование",
+        "correct": false
+       },
+       {
+        "text": "Время",
+        "correct": false
+       },
+       {
+        "text": "Руководитель проекта FEMA",
+        "correct": false
+       }
+      ]
+     }
+    },
+    {
+     "item": 5,
+     "lesson": "IS-0293 Knowledge Review",
+     "questionInLesson": 5,
+     "category": "Distractor mistranslated",
+     "severity": "minor",
+     "explanation": "Distractor \"MA Specialist\" became \"Specialist in mergers and acquisitions\" (M&A). It does not change the key, but it makes the option obviously absurd and easier to eliminate.",
+     "backTranslation": "Specialist in mergers and acquisitions",
+     "suggestedFix": "Специалист по поручениям на выполнение миссии (MA)",
+     "en": {
+      "question": "Instructions: For the question below, click on the correct answer. At the State level, who is required to sign Direct Federal Assistance (DFA) MAs?",
+      "options": [
+       {
+        "text": "OFA Action Officer",
+        "correct": false
+       },
+       {
+        "text": "State Approving Official",
+        "correct": true
+       },
+       {
+        "text": "FEMA Project Manager",
+        "correct": false
+       },
+       {
+        "text": "MA Specialist",
+        "correct": false
+       }
+      ]
+     },
+     "ru": {
+      "question": "Инструкции: Для ответа на приведенный ниже вопрос нажмите на правильный вариант. Кто на уровне штата обязан подписывать соглашения о прямом федеральном содействии (DFA MA)?",
+      "options": [
+       {
+        "text": "Сотрудник-исполнитель OFA",
+        "correct": false
+       },
+       {
+        "text": "Уполномоченное лицо штата по утверждению",
+        "correct": true
+       },
+       {
+        "text": "Руководитель проекта FEMA",
+        "correct": false
+       },
+       {
+        "text": "Специалист по слияниям и поглощениям",
+        "correct": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
